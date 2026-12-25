@@ -1,5 +1,5 @@
 // เก็บไฟล์เกมไว้ในเครื่อง เปิดครั้งต่อไปเร็วและประหยัดเน็ต (เลขรุ่นเปลี่ยนเองทุกครั้งที่สร้างไฟล์)
-const V='plk-f609c638',KEEP='plk-lib';
+const V='plk-22554817',KEEP='plk-lib';
 const CORE=['./','index.html','words.js','firebase-config.js','rig-data.js','img/cover.webp','img/logo.webp','img/items.webp','img/skill.webp','img/war.webp','img/misc.webp','img/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==KEEP).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
