@@ -487,10 +487,12 @@ class Actor{
 }
 const blobGeo=new THREE.CircleGeometry(.5,20);
 const blobMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,map:canvasTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(20,10,30,.55)');r.addColorStop(1,'rgba(20,10,30,0)');g.fillStyle=r;g.fillRect(0,0,64,64)})});
-function makeHero(cls,girl,opt={}){const HR1=HERO[heroKey(cls,girl)];const a=HR1?new Actor('',null,{hero:HR1,skin:opt.skin}):new Actor(['h',cls,girl?1:0,opt.skin??1,opt.tier||0,opt.hat||''].join(),()=>heroSculpt(cls,girl,opt));a.setWeapon=t=>{const w=weapon(cls,t);
+function makeHero(cls,girl,opt={}){const HR1=HERO[heroKey(cls,girl)];const a=HR1?new Actor('',null,{hero:HR1,skin:opt.skin}):new Actor(['h',cls,girl?1:0,opt.skin??1,opt.tier||0,opt.hat||''].join(),()=>heroSculpt(cls,girl,opt));a.hr0=HR1;a.setWeapon=t=>{const w=weapon(cls,t);
     if(cls==='archer'){a.hold(null,'r');w.off.rotation.set(0,Math.PI/2,0);a.hold(w.off,'l')}
-    else{a.hold(w.g,'r');a.hold(cls==='healer'?null:w.off,'l')}};a.setWeapon(opt.weapon||0);if(HR1&&opt.hat&&cls!=='poet')heroHat(a,HR1,opt.hat);return a}
-function heroHat(a,h,k){const S=new Sculpt();if(k==='ngob')ngob(S);else chada(S,.6);const{G,mats}=S.build();const m=new THREE.Mesh(G,mats);const hy=h.J[BI.head].y,q=k==='ngob'?.8:.84;m.position.set(0,1.8*(1-q)-hy+(k==='ngob'?.1:.05),-.02);m.scale.setScalar(q);a.bones[BI.head].add(m)}
+    else{a.hold(w.g,'r');a.hold(cls==='healer'?null:w.off,'l')}itemWeapon(a,cls,t)};a.setWeapon(opt.weapon||0);if(HR1&&opt.hat&&cls!=='poet')heroHat(a,HR1,opt.hat);return a}
+function heroHat(a,h,k){loadItem(k).then(()=>itemHat(a,h,k),()=>sculptHat(a,h,k))}
+function itemHat(a,h,k){const c=h.J[BI.head],x=itemMesh(k),[s,y,z]=k==='ngob'?[1.55,1.8,-.03]:[1.68,1.6,-.03];x.scale.setScalar(s);x.position.set(0,y-c.y+(h===HERO.healer_m?.14:0),z);a.bones[BI.head].add(x)} // ผมหมอยาชายตั้งสูงกว่าคนอื่น
+function sculptHat(a,h,k){const S=new Sculpt();if(k==='ngob')ngob(S);else chada(S,.6);const{G,mats}=S.build();const m=new THREE.Mesh(G,mats);const hy=h.J[BI.head].y,q=k==='ngob'?.8:.84;m.position.set(0,1.8*(1-q)-hy+(k==='ngob'?.1:.05),-.02);m.scale.setScalar(q);a.bones[BI.head].add(m)}
 function makeMon(id){const m=MONS[id],h=HERO[id];const a=h?new Actor('',null,{hero:h,skin:0,own:true}):new Actor('m'+id,()=>monSculpt(id),{own:true});a.hr=!!h;a.root.scale.setScalar(m.s);a.shadow.scale.setScalar(m.s*1.15);return a}
 /* ============================================================
    1.5) ฮีโร่จากโปสเตอร์ : โมเดลในโฟลเดอร์ heroes/ ผูกกับท่าทางเดียวกัน
@@ -519,6 +521,21 @@ function heroGeo(H,skin){return(H.geo??={})[skin]??=(()=>{const g=new THREE.Buff
 function heroTex(H,skin){return H.tex[skin]??=(()=>{const c=document.createElement('canvas');c.width=H.im.width;c.height=H.im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(H.im,0,0);
   if(skin!==0){const d=g.getImageData(0,0,c.width,c.height);tintSkin(d.data,skin);g.putImageData(d,0,0)}
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.anisotropy=4;return t})()}
+/* ---------- อาวุธและเครื่องประดับ : โมเดลจากไอคอน (heroes/i_*.js ทำจาก hero/items.py) ----------
+   g จุดจับบนโมเดล (x,y) ที่ต้องมาอยู่กลางมือ ขั้น 2–3 ของอาวุธยังไม่มีโมเดลเอง ใช้โมเดลขั้น 1 ย้อมสีและเรืองแสง */
+const ITEM3={},itemWait={},ITEM_G={sword0:[-.1,-.1],sword1:[-.065,-.1],bow0:[-.147,0],bow1:[-.107,-.1],staff0:[0,-.08],staff1:[0,-.08],brush0:[-.29,-.02],brush1:[0,-.02]};
+const ITEM_W={warrior:'sword',archer:'bow',healer:'staff',poet:'brush'},ITEM_T={warrior:[[0xffc090,0xff5a00],[0xff9ab0,0xd01050]],archer:[[0xffc090,0xff5a00],[0xb0f4e8,0x10a898]],healer:[[0xffb0d0,0xff3a90],[0xb0ffc8,0x10b060]],poet:[[0xc8dcff,0x4a80ff],[0xe0b8ff,0x8a30ff]]};
+function loadItem(k){return itemWait[k]??=new Promise((ok,no)=>{const bad=()=>{delete itemWait[k];no(k)},go=()=>{const h=window.ITEM3?.[k];if(!h)return bad();const im=new Image();im.onerror=bad;im.onload=()=>{const s=atob(h.d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const n=h.n,B=u.buffer,p=new Int16Array(B,0,n*3),v=new Float32Array(n*3);for(let i=0;i<n*3;i++)v[i]=p[i]/32767*h.s;
+      const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(v,3));G.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(B,n*6,n*2),2,true));G.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B,n*10,n*3),3,true));const o=n*13+(n&1);G.setIndex(new THREE.BufferAttribute(new Uint16Array(B,o,h.i),1));
+      const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.anisotropy=4;t.needsUpdate=true;window.ITEM3[k]=null;ok(ITEM3[k]={G,t,m:{}})};im.src=h.t};
+    const s=document.createElement('script');s.src='heroes/i_'+k+'.js';s.onload=go;s.onerror=bad;document.head.append(s)})}
+function itemMesh(k,tint){const I=ITEM3[k],m=I.m[tint||'']??=new THREE.MeshStandardMaterial({map:I.t,roughness:.5,metalness:.08,color:tint?new THREE.Color(tint[0]).multiplyScalar(.95):new THREE.Color(.82,.8,.78),emissive:tint?tint[1]:0,emissiveMap:tint?I.t:null,emissiveIntensity:tint?.5:0});const x=new THREE.Mesh(I.G,m);x.castShadow=true;return x}
+// ใส่โมเดลแทนอาวุธแบบเดิมเมื่อโหลดเสร็จ ถ้าโหลดไม่ได้ก็ใช้แบบเดิมต่อ
+function itemWeapon(a,cls,t){const k=ITEM_W[cls]+(t?1:0),n=a.wn=(a.wn||0)+1;loadItem(k).then(()=>{if(a.wn!==n)return;const mk=()=>{const g=new THREE.Group(),x=itemMesh(k,t>1?ITEM_T[cls][t-2]:null),[gx,gy]=ITEM_G[k];x.position.set(-gx,-gy,0);g.add(x);g.scale.setScalar(1+.06*t);return g};
+    if(cls==='archer'){const g=mk();g.rotation.y=-Math.PI/2;a.hold(g,'l')}else{a.hold(mk(),'r');if(cls==='warrior')a.hold(mk(),'l')}},()=>{});
+  if(cls==='poet')loadItem('book').then(()=>{if(a.wn!==n)return;const x=itemMesh('book');x.position.y=.1;x.rotation.set(-.35,.5,-.3);a.hold(x,'l')},()=>{})}
+// เครื่องรางนาคา : ห้อยหน้าอก
+function itemNaga(a,h){let on=true,x=null;loadItem('naga').then(()=>{if(!on)return;const c=h.J[BI.chest],p=h.G.attributes.position;let z=0;for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i))<.09&&Math.abs(p.getY(i)-c.y+.02)<.12)z=Math.max(z,p.getZ(i));x=itemMesh('naga');x.scale.setScalar(.95);x.position.set(0,-.02,z-c.z+.02);x.rotation.x=-.08;a.bones[BI.chest].add(x)},()=>{});return{a,step(){},off(){on=false;x?.removeFromParent()}}}
 /* ============================================================
    2) ฉากไทย : ทุกอย่างรวมเป็นก้อนเดียวต่อวัสดุ เพื่อให้มือถือลื่น
    ============================================================ */
@@ -843,7 +860,7 @@ var net={ok:false,user:null,cls:'',last:0,off:0,srv:null,
   async out(){if(this.user){this.last=0;await this.push(1);this.leave();await this.A.signOut(this.auth);this.user=null}},
   r(p){return this.D.ref(this.db,p)},
   // ----- ห้องดวล -----
-  me(){return{n:ME.nick,c:ME.cls,g:ME.girl?1:0,k:ME.skin,lv:ME.lv,w:ME.wp,h:ME.hat||'',p:ME.pet||'',a:ME.aura||'',d:(ME.deco.arm?1:0)+(ME.deco.wing?2:0)}},
+  me(){return{n:ME.nick,c:ME.cls,g:ME.girl?1:0,k:ME.skin,lv:ME.lv,w:ME.wp,h:ME.hat||'',p:ME.pet||'',a:ME.aura||'',d:decoBits()}},
   enterLobby(cb){this.rtOn();const D=this.D,uid=this.user.uid,p=this.r(`lobby/${this.cls}/${uid}`);D.onDisconnect(p).remove();D.set(p,{...this.me(),at:D.serverTimestamp()});this.ul=D.onValue(this.r('lobby/'+this.cls),s=>{const v=s.val()||{};cb(Object.entries(v).filter(([k])=>k!==uid).map(([k,x])=>({uid:k,...x})),v[uid]?.inv)})},
   leave(){if(!this._db||!this.user)return;this.ul?.();this.ul=null;this.D.remove(this.r(`lobby/${this.cls}/${this.user.uid}`)).catch(()=>{});this.rtIdle()},
   async invite(o){const D=this.D,id=D.push(this.r('duels')).key,uid=this.user.uid;await D.set(this.r('duels/'+id),{a:{uid,...this.me()},b:{uid:o.uid,n:o.n,c:o.c,g:o.g,k:o.k??1,lv:o.lv,w:o.w||0,h:o.h||'',p:o.p||'',a:o.a||'',d:o.d||0},seed:Math.floor(Math.random()*1e9)+1,st:'wait',at:D.serverTimestamp()});await D.set(this.r(`lobby/${this.cls}/${o.uid}/inv`),{id,n:ME.nick});return id},
@@ -1189,8 +1206,10 @@ class AuraFx{
   off(){for(const e of[this.d,this.r])if(e&&LV.includes(e))kill(e)}
 }
 const COMP=[];
+// ของที่เห็นบนตัว ส่งให้คู่ดวลเห็นด้วย : 1 เกราะ 2 ปีก 4 เครื่องรางนาคา
+const decoBits=()=>ME?(ME.deco.arm?1:0)+(ME.deco.wing?2:0)+(ME.eq?.includes('naga')?4:0):0;
 function undress(a){for(let i=COMP.length-1;i>=0;i--)if(COMP[i].a===a){COMP[i].off();COMP.splice(i,1)}}
-function dress(a,pet,au,lv=ME?.lv||1,d=ME?(ME.deco.arm?1:0)+(ME.deco.wing?2:0):0){undress(a);const o=decoOf(lv,d);if(o.arm||o.wing)COMP.push(new Deco(a,o.arm,o.wing));if(a===hero&&lv>=15&&ME?.deco.step)COMP.push(new Steps(a));if(PETS[pet])COMP.push(new Pet(pet,a));if(AURAS[au])COMP.push(new AuraFx(au,a))}
+function dress(a,pet,au,lv=ME?.lv||1,d=decoBits()){undress(a);if(d&4&&a.hr0)COMP.push(itemNaga(a,a.hr0));const o=decoOf(lv,d);if(o.arm||o.wing)COMP.push(new Deco(a,o.arm,o.wing));if(a===hero&&lv>=15&&ME?.deco.step)COMP.push(new Steps(a));if(PETS[pet])COMP.push(new Pet(pet,a));if(AURAS[au])COMP.push(new AuraFx(au,a))}
 const petOf=a=>COMP.find(c=>c.a===a&&c.hit);
 function compStep(dt){for(const c of COMP)c.step(dt)}
 // ลองใส่ก่อนซื้อ 8 วินาที
@@ -1442,7 +1461,7 @@ const introEnd=()=>{if(!IN)return;const done=IN.done;clearTimeout(IN.wd);IN=null
 async function introPlay(done){
   const e=$('#intro');e.className='load';introSay('');snd.load('intro');
   // รอโมเดลบอสไม่เกิน 7 วินาที เน็ตช้ากว่านั้นข้ามไปหน้าแรกเลย รอบหน้าไฟล์อยู่ในเครื่องแล้ว
-  const ok=await Promise.race([Promise.all(INB.map(b=>loadHero(b[0]))).then(()=>true,()=>false),new Promise(r=>setTimeout(r,7000,false))]);
+  const ok=await Promise.race([Promise.all([...INB.map(b=>loadHero(b[0])),...['sword1','bow1','staff1','brush1','book'].map(k=>loadItem(k).catch(()=>{}))]).then(()=>true,()=>false),new Promise(r=>setTimeout(r,7000,false))]);
   if(!ok||INH.some(([c,g])=>!HERO[heroKey(c,g)])){e.classList.add('hide');$('#title').classList.remove('hide');return done()}
   mode='intro';setZone('castle',true);mons.forEach(m=>scene.remove(m.a.group));mons=[];if(hero)hero.group.visible=false;pos.set(0,0,-18);
   const add=(a,x,z,ry)=>{a.group.position.set(x,0,z);a.group.rotation.y=ry;a.play('idle');scene.add(a.group);mons.push({a,x,z});return a};
