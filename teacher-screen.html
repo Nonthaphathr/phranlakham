@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><title>จอกลาง ศึกชิงเมืองกวี</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="img/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--u:min(1vw,1.78vh);--gold:#e8b64c;--lac:#8f1d22}*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}body{background:#2a0810 url(img/cover.webp) center 30%/cover;color:#fff3d2;font:600 calc(var(--u)*1.7)/1.45 'Noto Sans Thai Looped',sans-serif}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,rgba(70,14,24,.86),rgba(20,4,10,.95) 75%)}
+#s{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;padding:calc(var(--u)*1.4) calc(var(--u)*2.4);gap:calc(var(--u)*1.2)}
+h1,h2,h3,.f{font-family:Chonburi,serif;font-weight:400;margin:0;line-height:1.35}
+#top{display:grid;grid-template-columns:auto 1fr auto;gap:calc(var(--u)*2.4);align-items:center}#top img{height:calc(var(--u)*6.4);display:block}#ph{font-size:calc(var(--u)*4);color:#ffe48a}#sub{font-size:calc(var(--u)*1.8);opacity:.92}
+#clk{font:400 calc(var(--u)*7)/1 Chonburi;color:#fff;min-width:calc(var(--u)*17);text-align:right;font-variant-numeric:tabular-nums}#clk.low{color:#ff8a6a}
+#m{min-height:0;display:grid;gap:calc(var(--u)*2);grid-template-columns:1fr calc(var(--u)*29)}#m.one{grid-template-columns:1fr}
+.card{background:rgba(20,6,12,.66);border:2px solid rgba(232,182,76,.55);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);min-height:0}
+.side{display:grid;gap:calc(var(--u)*1.2);grid-template-rows:auto auto 1fr;min-height:0}.side h3{font-size:calc(var(--u)*2);color:#ffe48a}
+.team{display:grid;grid-template-columns:calc(var(--u)*17) 1fr calc(var(--u)*11);gap:calc(var(--u)*1.4);align-items:center}.shield{background:var(--k);font:400 calc(var(--u)*2.9)/1.5 Chonburi;border-radius:calc(var(--u)*.9);text-align:center;color:#fff}.shield small{display:block;font:600 calc(var(--u)*1.35)/1.3 'Noto Sans Thai Looped';padding-bottom:calc(var(--u)*.5)}
+.bar{height:calc(var(--u)*5.4);background:rgba(255,255,255,.12);border-radius:calc(var(--u)*.9);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 55%,#fff));border-radius:inherit;transition:width .8s}.pt{font:400 calc(var(--u)*4.2)/1 Chonburi;text-align:right;font-variant-numeric:tabular-nums}.pt small{display:block;font:600 calc(var(--u)*1.25)/1.5 'Noto Sans Thai Looped';opacity:.85}
+.teams{display:grid;align-content:space-evenly;gap:calc(var(--u)*1)}.lead .shield{outline:calc(var(--u)*.35) solid #ffe48a}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:calc(var(--u)*.6)}.nums b{display:block;font:400 calc(var(--u)*3.3)/1.2 Chonburi;color:#fff}.nums span{font-size:calc(var(--u)*1.35);line-height:1.3}
+#tick{display:grid;align-content:start;gap:calc(var(--u)*.6);overflow:hidden;font-size:calc(var(--u)*1.6)}#tick div{border-left:calc(var(--u)*.4) solid var(--k,#e8b64c);padding-left:calc(var(--u)*.8);animation:in .4s}@keyframes in{from{opacity:0;transform:translateX(calc(var(--u)*2))}}
+.hard{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*.4)}.hard span{background:#fff4da;color:#5b1218;border-radius:calc(var(--u)*.7);padding:0 calc(var(--u)*1);font-size:calc(var(--u)*1.7)}
+.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1)}.city{text-align:center;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.5);background:rgba(255,255,255,.1);border:calc(var(--u)*.25) solid transparent;font-size:calc(var(--u)*1.45);line-height:1.4}.city.now{border-color:#ffe48a}.city.got{background:var(--k)}
+.siege{display:grid;grid-template-rows:auto 1fr;gap:calc(var(--u)*1.2);min-height:0}.siege .bar{height:calc(var(--u)*4.4)}
+.lob{display:grid;grid-template-columns:calc(var(--u)*25) 1fr;gap:calc(var(--u)*2);min-height:0}.qr{text-align:center}.qr svg{width:100%;height:auto;background:#fff;padding:calc(var(--u)*1.2);border-radius:calc(var(--u)*1);display:block}.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(var(--u)*1);min-height:0}.col{display:grid;grid-template-rows:auto 1fr;gap:calc(var(--u)*.8);min-height:0}.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5);align-content:start;overflow:hidden}.chips span{background:rgba(255,255,255,.14);border-radius:calc(var(--u)*.7);padding:0 calc(var(--u)*.8);font-size:calc(var(--u)*1.6);animation:in .4s}.chips .off{opacity:.4}
+.yak{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:calc(var(--u)*.8);min-height:0;text-align:center}.yak .pic{min-height:0;position:relative}.yak img,.bossp{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 0 calc(var(--u)*2) rgba(255,90,40,.65))}.yak img.hit{animation:hit .3s}@keyframes hit{40%{transform:translateX(calc(var(--u)*1)) scale(.97);filter:brightness(2)}}.hp{height:calc(var(--u)*4);background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;border:calc(var(--u)*.25) solid var(--gold)}.hp i{display:block;height:100%;background:linear-gradient(90deg,#c8322e,#ff8a3a);transition:width .7s}.dm{position:absolute;font:400 calc(var(--u)*3)/1 Chonburi;color:#ffe48a;text-shadow:0 2px 6px #000;animation:dm 1.6s forwards;white-space:nowrap}@keyframes dm{from{opacity:1}to{opacity:0;transform:translateY(calc(var(--u)*-9))}}
+.mini{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(var(--u)*.8)}.mini div{background:var(--k);border-radius:calc(var(--u)*.7);padding:calc(var(--u)*.2);font-size:calc(var(--u)*1.5)}.mini b{font:400 calc(var(--u)*2.4)/1.3 Chonburi;display:block}
+.next{display:grid;place-items:center;align-content:center;text-align:center;gap:calc(var(--u)*1.2)}.next h2{font-size:calc(var(--u)*5.4);color:#ffe48a}.next p{margin:0;font-size:calc(var(--u)*2.3)}.next img{height:calc(var(--u)*22);object-fit:contain}
+.end{display:grid;grid-template-columns:1.1fr 1fr;gap:calc(var(--u)*2);min-height:0}.champ{display:grid;place-items:center;align-content:center;text-align:center;gap:calc(var(--u)*.8);background:color-mix(in srgb,var(--k) 78%,transparent)}.champ h2{font-size:calc(var(--u)*8)}.aw{display:grid;align-content:space-evenly}.aw div b{font:400 calc(var(--u)*2.7)/1.35 Chonburi;color:#fff;display:block}.aw div{border-bottom:1px solid rgba(232,182,76,.35)}.aw div:last-child{border:0}
+#ctl{position:fixed;left:50%;bottom:calc(var(--u)*1);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:#fff4da;color:#3a1c14;border:3px solid var(--gold);border-radius:14px;padding:8px;z-index:5;transition:opacity .3s;width:max-content;max-width:96vw;font-size:16px;align-items:center}#ctl.dim{opacity:0;pointer-events:none}button,select{font:700 16px 'Noto Sans Thai Looped',sans-serif;min-height:44px;padding:4px 16px;border-radius:10px;border:2px solid var(--gold);background:var(--lac);color:#fff3d2;cursor:pointer}button.alt,select{background:#fff;color:var(--lac)}
+body.c #s{bottom:78px}#msg{position:fixed;top:0;left:50%;transform:translateX(-50%);background:#fff2c0;color:#3a1c14;padding:6px 20px;border-radius:0 0 12px 12px;z-index:6;font-size:18px}#msg:empty{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="s"><div id="top"><img src="img/logo.webp" alt="พรานล่าคำ"><div><h1 id="ph">ศึกชิงเมืองกวี</h1><div id="sub">กำลังเชื่อมต่อ…</div></div><div id="clk"></div></div><div id="m" class="one"></div></div>
+<div id="msg" role="status"></div>
+<div id="ctl"><span id="set"><select id="len" aria-label="ความยาว"><option value="30">30 นาที</option><option value="15">15 นาที</option><option value="3">ทดลอง 3 นาที</option></select> <select id="tn" aria-label="จำนวนทัพ"><option value="4">4 ทัพ</option><option value="3">3 ทัพ</option><option value="2">2 ทัพ</option></select></span><button id="nx">เปิดรวมพล</button><button id="pz" class="alt">พัก</button><button id="pl" class="alt">เพิ่ม 1 นาที</button><button id="xp" class="alt">แจก XP</button><button id="rs" class="alt">เริ่มศึกใหม่</button><button id="mu" class="alt">ปิดเพลง</button><button id="fu" class="alt">เต็มจอ</button></div>
+<script src="words.js"></script><script src="firebase-config.js"></script><script src="qr.js"></script>
+<script type="module">
+/* จอกลางของกิจกรรมห้อง : หน้านี้เป็นตัวเดินเวลาและรวมคะแนน เครื่องนักเรียนทำตาม events/{ห้อง}/st (ดู src/76-event.js) */
+const $=i=>document.getElementById(i),R=window.RIMES,Z=window.ZONE_RIMES,cid=(new URLSearchParams(location.search).get('c')||localStorage.plk_tc||'').replace(/[^a-z0-9]/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),nf=n=>Math.round(n).toLocaleString();
+const B='https://www.gstatic.com/firebasejs/11.0.2/firebase-',[A,U,F,D]=await Promise.all(['app','auth','firestore','database'].map(x=>import(B+x+'.js')));
+const app=A.initializeApp(window.FIREBASE_CONFIG),auth=U.getAuth(app),fs=F.getFirestore(app),db=D.getDatabase(app),ref=p=>D.ref(db,`events/${cid}${p?'/'+p:''}`);
+const TM=[['ทัพครุฑ','#c8322e'],['ทัพนาค','#1f8a4c'],['ทัพหงส์','#c07c08'],['ทัพสิงห์','#2a62b8']];
+const CT=[['field','ทุ่งนาข้าวขวัญ',1],['forest','ป่าหิมพานต์',2],['river','ตลาดน้ำเสียงพ้อง',3],['castle','ปราสาทหินทศเสียง',4]];
+const LEN={30:[420,120,420],15:[210,75,210],3:[40,20,40]},CITY=100; // วินาทีของช่วง ล่าคำ ชิงเมือง จอมยักษ์ และคะแนนต่อเมือง
+const TI=k=>k<0?'รวมพล':k===0?'ล่าคำ':k<5?`ชิงเมือง รอบที่ ${k}`:k===5?'ศึกจอมยักษ์':'สรุปผลศึก';
+let st=null,P={},off=0,room='',shown='',lead=-1,seen={},hpS={},T=[],busy=false,ready=false;
+const now=()=>Date.now()+off,ls=()=>Object.entries(P).filter(([,p])=>p&&st&&p.e===st.id).map(([id,p])=>({id,...p})),msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',6000)};
+const q=(p,k,f='s')=>+p.q?.['k'+k]?.[f]||0,sum=(l,f)=>l.reduce((a,x)=>a+f(x),0);
+// ค่าเฉลี่ยต่อคนของแต่ละทัพ : นับเฉพาะคนที่เริ่มตอบแล้ว คนเข้ามาเฉย ๆ ไม่ดึงคะแนนเพื่อน
+const avg=(l,f)=>Array.from({length:st.tn},(_,i)=>{const m=l.filter(p=>p.tm===i&&(+p.r||0)+(+p.w||0)>0);return m.length?sum(m,f)/m.length:0});
+const caps=()=>Object.values(st.cap||{}),total=l=>avg(l,p=>+p.s||0).map((v,i)=>v+CITY*caps().filter(x=>x===i+1).length);
+const best=a=>{const m=Math.max(...a);return m>0?a.indexOf(m):-1};
+const hardR=l=>{const h={};l.forEach(p=>Object.entries(p.m||{}).forEach(([k,v])=>R[k]&&(h[k]=(h[k]||0)+(+v||0))));return Object.entries(h).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+const words=k=>(R[k].list||R[k].w.trim().split(/\s+/)).slice(0,3).join(' ');
+const say=(t,k)=>{T.unshift([t,k]);T.length=Math.min(T.length,9);const e=$('tick');if(e){e.insertAdjacentHTML('afterbegin',line([t,k]));while(e.children.length>9)e.lastChild.remove()}},line=([t,k])=>`<div style="--k:${TM[k]?.[1]||'#e8b64c'}">${esc(t)}</div>`;
+/* ---------- เดินช่วงกิจกรรม ---------- */
+const dur=k=>LEN[st.len]?.[k===0?0:k<5?1:2]||60,gap=()=>st.len===3?6:12;
+async function open(){const v={id:Math.floor(now()),k:-1,t0:0,end:0,pz:0,tn:+$('tn').value,len:+$('len').value};T=[];seen={};lead=-1;await D.set(ref(),{st:v})}
+async function next(){if(busy)return;busy=true;try{
+  if(!st)return await open();if(st.k>5)return;const l=ls(),k=st.k+1,v={...st,k,pz:0,pp:0,cap:{...st.cap}};
+  if(st.k<0&&!l.length)return msg('ยังไม่มีนักเรียนเข้าทัพ');
+  if(st.k>0&&st.k<5){const w=best(avg(l,p=>q(p,st.k)));v.cap['c'+st.k]=w+1;if(w>=0)say(`${TM[w][0]} ยึด${CT[st.k-1][1]}!`,w)}
+  if(k<6){v.t0=now()+gap()*1000;v.end=v.t0+dur(k)*1000;v.z=k===0?'field':k<5?CT[k-1][0]:'castle'}
+  if(k===5){const act=l.filter(p=>p.r||p.w).length,play=dur(0)+4*dur(1);v.hard=[...hardR(l).slice(0,6)];for(const r of Z.river)if(v.hard.length<8&&!v.hard.includes(r))v.hard.push(r);v.max=Math.max(200*Math.max(1,act)*dur(5)/420,sum(l,p=>+p.s||0)/play*dur(5)*.85)|0;await D.set(ref('bl'),100)}
+  if(k===6){v.t0=v.end=0;const w=best(total(l));v.win=w+1;v.beat=dmg(l)>=st.max}
+  await D.set(ref('st'),v)}catch(e){fail(e)}finally{busy=false}}
+const fail=e=>{console.warn(e);msg(/permission/i.test(e.code||e.message)?'ยังใช้กิจกรรมไม่ได้ ต้องกด Publish กฎ Realtime Database ชุดใหม่ก่อน':'ทำไม่สำเร็จ: '+(e.code||e.message))};
+async function pause(){if(!st||st.k<0||st.k>5)return;const n=now();await D.set(ref('st'),st.pz?{...st,t0:n+(st.pp||0),end:n+st.pz,pz:0,pp:0}:{...st,pz:Math.max(1000,st.end-n),pp:Math.max(0,st.t0-n)})}
+async function plus(){if(!st||st.k<0||st.k>5)return;await D.set(ref('st'),st.pz?{...st,pz:st.pz+60000}:{...st,end:Math.max(st.end,now())+60000})}
+async function again(){if(st&&!confirm('เริ่มศึกใหม่? คะแนนของศึกนี้จะถูกล้าง'))return;await open()}
+const dmg=l=>sum(l,p=>q(p,5)),act={next,pause,plus};
+/* ---------- XP หลังจบ : ลงช่อง bx ไม่นับโควตารายวัน ---------- */
+async function pay(){if(!st||st.k!==6||st.paid)return;const v=prompt('แจก XP ให้ทุกคนที่ตอบถูกอย่างน้อย 5 คำ คนละเท่าไร (ทัพที่ชนะได้เพิ่มอีกครึ่งหนึ่ง)','100');if(v===null)return;const n=Math.floor(+v);if(!(n>=1&&n<=1000))return msg('ใส่ตัวเลข 1–1000');
+  const s=await F.getDocs(F.query(F.collection(fs,'players'),F.where('cid','==',cid))),w=F.writeBatch(fs);let c=0;s.docs.forEach(d=>{const p=P[d.id];if(!p||p.e!==st.id||!(p.r>=5))return;w.update(F.doc(fs,'players',d.id),{bx:(+d.data().bx||0)+n+(p.tm===st.win-1?Math.floor(n/2):0)});c++});if(!c)return msg('ไม่มีคนที่ตอบถูกครบ 5 คำ');
+  $('xp').disabled=true;await D.set(ref('st'),{...st,paid:n});try{await w.commit()}catch(e){await D.set(ref('st'),{...st,paid:null});throw e}msg(`แจก XP แล้ว ${c} คน เลเวลจะขึ้นเมื่อเข้าเกมครั้งถัดไป`)}
+/* ---------- วาดจอ ---------- */
+const teamRow=(i,n)=>`<div class="team" data-i="${i}" style="--k:${TM[i][1]}"><div class="shield">${TM[i][0]}<small>${n} คน</small></div><div class="bar"><i></i></div><div class="pt"><span></span><small>เฉลี่ยต่อคน</small></div></div>`;
+const rows=l=>`<div class="teams">${Array.from({length:st.tn},(_,i)=>teamRow(i,l.filter(p=>p.tm===i).length)).join('')}</div>`;
+const side=()=>`<div class="side"><div class="card nums"><span><b id="nR"></b>คำที่ถูก</span><span><b id="nA"></b>แม่นยำ</span><span><b id="nC"></b>คอมโบสูงสุด</span></div><div class="card"><h3>เสียงที่ห้องพลาดบ่อย</h3><div class="hard" id="hd"></div></div><div class="card" style="overflow:hidden"><h3>สถานการณ์</h3><div id="tick">${T.map(line).join('')}</div></div></div>`;
+const cities=()=>`<div class="cities">${CT.map(([,n],i)=>{const o=st.cap?.['c'+(i+1)];return`<div class="city ${st.k===i+1?'now':''} ${o?'got':''}" style="--k:${o?TM[o-1][1]:''}">${n}<br>${o?TM[o-1][0]:st.k===i+1?'กำลังชิง':st.k>i+1?'ไม่มีผู้ยึด':'รอชิง'}</div>`}).join('')}</div>`;
+function view(){const n=now();return!st?'none':st.k<0?'lob':st.k>5?'end':st.t0>n&&!st.pz||st.pz&&st.pp?'next':st.k===0?'hunt':st.k<5?'siege':'boss'}
+const URL_=location.origin+location.pathname.replace(/[^/]*$/,'');
+function build(v,l){const m=$('m');m.className=['hunt','siege','boss'].includes(v)?'':'one';
+  if(v==='none')m.innerHTML=`<div class="next"><h2>ศึกชิงเมืองกวี</h2><p>ล่าคำ ชิง 4 เมือง แล้วรวมพลังปราบจอมยักษ์</p><p>กด "เปิดรวมพล" เพื่อให้นักเรียนเข้าทัพ</p></div>`;
+  if(v==='lob'){const g=qrcode(0,'M');g.addData(URL_+'?ev=1&openExternalBrowser=1');g.make();m.innerHTML=`<div class="lob"><div class="qr">${g.createSvgTag({cellSize:4,margin:0,scalable:true})}<p style="margin:.4em 0 0">สแกนแล้วเข้าทัพได้เลย<br>หรือกด เมนู ในเกม<br>แล้วเลือก กิจกรรมห้อง</p></div><div class="cols" style="--n:${st.tn}">${TM.slice(0,st.tn).map(([n,k],i)=>`<div class="col card" style="--k:${k}"><div class="shield">${n}<small id="c${i}"></small></div><div class="chips" id="h${i}"></div></div>`).join('')}</div></div>`}
+  if(v==='hunt')m.innerHTML=`<div class="card" style="display:grid">${rows(l)}</div>`+side();
+  if(v==='siege')m.innerHTML=`<div class="siege">${cities()}<div class="card" style="display:grid;grid-template-columns:calc(var(--u)*17) 1fr;gap:calc(var(--u)*1.5)"><img class="bossp" src="img/boss${st.k}.webp" alt="">${rows(l)}</div></div>`+side();
+  if(v==='boss')m.innerHTML=`<div class="yak card"><div><div class="hp"><i id="hp"></i></div><div class="f" style="font-size:calc(var(--u)*2.6)" id="hpt"></div></div><div class="pic" id="pic"><img id="yk" src="img/boss4.webp" alt=""></div><div class="mini" style="--n:${st.tn}">${TM.slice(0,st.tn).map(([n,k],i)=>`<div style="--k:${k}">${n}<b id="d${i}"></b></div>`).join('')}</div></div>`+side();
+  if(v==='next'){const k=st.k,w=k>1&&k<6?st.cap?.['c'+(k-1)]:0,t=total(l),h=k===1?best(t):-1;m.innerHTML=`<div class="next">${k>1?`<p>${w?`<span class="shield" style="--k:${TM[w-1][1]};padding:0 .6em;font-size:inherit">${TM[w-1][0]}</span> ยึด${CT[k-2][1]}ได้!`:`${CT[k-2][1]}ยังไม่มีผู้ยึด`}</p>`:h>=0?`<p>จบช่วงล่าคำ <span class="shield" style="--k:${TM[h][1]};padding:0 .6em;font-size:inherit">${TM[h][0]}</span> นำอยู่</p>`:''}${k?`<img src="img/boss${Math.min(k,4)}.webp" alt="">`:''}<h2>${k===0?'ล่าคำ':k<5?'ชิง'+CT[k-1][1]:'พญายักษ์พิฆาตวลีบุกเมือง!'}</h2><p>${k===0?'ตอบคำคล้องจองให้ถูกและไว ยิ่งถูกติดกันยิ่งได้มาก':k<5?'ทัพที่ได้คะแนนเฉลี่ยสูงสุดในรอบนี้ได้เมืองไป':'ทุกทัพรวมพลัง โจทย์มาจากเสียงที่ห้องเราพลาดบ่อย'}</p></div>`}
+  if(v==='end'){const t=total(l),w=st.win-1,can=l.filter(p=>p.r+p.w>=20),A=[],ac=p=>p.r/(p.r+p.w),seg=(p,a)=>{const r=sum(a,k=>q(p,k,'r')),x=sum(a,k=>q(p,k,'w'));return r+x>=8?r/(r+x):null},top=(L,f)=>L.map(p=>[p,f(p)]).filter(x=>x[1]!=null&&x[1]>0).sort((a,b)=>b[1]-a[1])[0],a=top(can,ac),g=top(l,p=>{const x=seg(p,[0,1]),y=seg(p,[2,3,4,5]);return x==null||y==null?null:y-x}),d=top(l,p=>q(p,5)),c=top(l,p=>+p.cb||0);
+    const aw=(n,x,f)=>x?`<div>${n}<b>${esc(x[0].n)} <span style="font-size:.62em;color:#ffe48a">${f(x[1])}</span></b></div>`:'';
+    m.innerHTML=`<div class="end"><div class="card champ" style="--k:${TM[w]?.[1]||'#5b1218'}"><p style="margin:0;font-size:calc(var(--u)*2.4)">ผู้ครองเมืองกวี</p><h2>${w>=0?TM[w][0]:'ยังไม่มีผู้ชนะ'}</h2><p style="margin:0">${st.beat?'และทั้งห้องปราบพญายักษ์พิฆาตวลีสำเร็จ!':'พญายักษ์พิฆาตวลียังหนีไปได้ คราวหน้าเอาใหม่'}</p><div class="mini" style="--n:${st.tn};width:100%">${t.map((x,i)=>`<div style="--k:${TM[i][1]};border:2px solid #ffe48a">${TM[i][0]}<b>${nf(x)}</b>${caps().filter(y=>y===i+1).length} เมือง</div>`).join('')}</div></div><div class="card aw">${aw('แม่นที่สุด',a,x=>Math.round(x*100)+'%')}${aw('พัฒนามากที่สุด',g,x=>'แม่นขึ้น '+Math.max(1,Math.round(x*100))+'%')}${aw('กำลังหลักปราบยักษ์',d,x=>nf(x)+' แต้ม')}${aw('คอมโบสูงสุด',c,x=>x+' คำติดกัน')}<div>ทั้งห้องตอบถูกรวมกัน<b>${nf(sum(l,p=>+p.r||0))} คำ</b></div><div>เสียงที่ควรทบทวน<div class="hard">${hardR(l).slice(0,3).map(k=>`<span>${esc(words(k))}</span>`).join('')||'ไม่มี'}</div></div></div></div>`}}
+function draw(){if(!ready)return;const l=ls(),v=view(),key=v+(st?st.id+'_'+st.k+(v==='hunt'||v==='siege'?l.length:''):'');if(key!==shown){shown=key;build(v,l)}
+  const n=now(),lf=st&&st.k>=0&&st.k<6?Math.max(0,Math.ceil((st.pz?(st.pp||st.pz):st.t0>n?st.t0-n:st.end-n)/1000)):null;$('clk').textContent=lf==null?'':v==='next'?lf:Math.floor(lf/60)+':'+String(lf%60).padStart(2,'0');$('clk').classList.toggle('low',lf!=null&&lf<=10&&v!=='next');
+  const on=l.filter(p=>p.on).length;$('ph').textContent=st?TI(st.k)+(st.pz?' (พัก)':''):'ศึกชิงเมืองกวี';$('sub').textContent=`${room}${st?` · เข้าทัพ ${l.length} คน${on<l.length?` · หลุด ${l.length-on} คน`:''}`:''}`;
+  $('nx').textContent=!st?'เปิดรวมพล':st.k<0?'เริ่มศึก':st.k<5?'ข้ามไปช่วงถัดไป':'จบและสรุปผล';$('nx').hidden=st?.k>5;$('pz').hidden=$('pl').hidden=!st||st.k<0||st.k>5;$('pz').textContent=st?.pz?'เล่นต่อ':'พัก';$('xp').hidden=!st||st.k<6;$('xp').disabled=!!st?.paid;$('xp').textContent=st?.paid?'แจก XP แล้ว':'แจก XP';$('rs').hidden=!st||st.k<6&&st.k>=0;$('set').hidden=!!st&&st.k<6;
+  if(v==='lob')for(let i=0;i<st.tn;i++){const t=l.filter(p=>p.tm===i),h=t.map(p=>`<span class="${p.on?'':'off'}">${esc(p.n)}</span>`).join('');$('c'+i).textContent=t.length+' คน';if($('h'+i).dataset.h!==h){$('h'+i).dataset.h=h;$('h'+i).innerHTML=h}}
+  if(v==='hunt'||v==='siege'){const a=avg(l,p=>v==='hunt'?+p.s||0:q(p,st.k)),mx=Math.max(50,...a),b=best(a);document.querySelectorAll('.team').forEach(e=>{const i=+e.dataset.i;e.querySelector('i').style.width=a[i]/mx*100+'%';e.querySelector('.pt span').textContent=nf(a[i]);e.classList.toggle('lead',i===b)});if(b>=0&&b!==lead){if(lead>=0)say(`${TM[b][0]} แซงขึ้นนำ!`,b);lead=b}}
+  if(v==='boss'){const d=dmg(l),x=Math.max(0,st.max-d),pc=x/st.max*100;$('hp').style.width=pc+'%';$('hpt').textContent=`พญายักษ์พิฆาตวลี พลังเหลือ ${nf(x)}`;for(let i=0;i<st.tn;i++)$('d'+i).textContent=nf(sum(l.filter(p=>p.tm===i),p=>q(p,5)));
+    for(const m of[75,50,25])if(pc<=m&&hpS.id===st.id&&hpS.p>m)say(`จอมยักษ์เหลือพลังไม่ถึง ${m}%`);if(!hpS.w||hpS.id!==st.id||Date.now()-hpS.w>2000&&hpS.o!==Math.round(pc)){hpS.w=Date.now();hpS.o=Math.round(pc);D.set(ref('bl'),Math.round(pc)).catch(()=>{})}hpS.id=st.id;hpS.p=pc;if(x<=0&&!st.pz)next()}
+  if($('nR')){const r=sum(l,p=>+p.r||0),w=sum(l,p=>+p.w||0),h=hardR(l).slice(0,3).map(k=>`<span>${esc(words(k))}</span>`).join('')||'ยังไม่มี';$('nR').textContent=nf(r);$('nA').textContent=r+w?Math.round(r/(r+w)*100)+'%':'–';$('nC').textContent=Math.max(0,...l.map(p=>+p.cb||0));if($('hd').dataset.h!==h){$('hd').dataset.h=h;$('hd').innerHTML=h}}}
+function diff(){for(const p of ls()){const o=seen[p.id];if(!o)say(`${p.n} เข้า${TM[p.tm]?.[0]||'ทัพ'}`,p.tm);else{for(const c of[10,20,30,50])if(p.cb>=c&&o.cb<c)say(`${p.n} คอมโบ ${c}!`,p.tm);const d=q(p,5)-o.d;if(d>0&&$('pic')){const e=document.createElement('div');e.className='dm';e.textContent=`${p.n} ${d}`;e.style.left=8+Math.random()*66+'%';e.style.top=25+Math.random()*50+'%';$('pic').append(e);setTimeout(()=>e.remove(),1600);const y=$('yk');y.classList.remove('hit');void y.offsetWidth;y.classList.add('hit')}}seen[p.id]={cb:+p.cb||0,d:q(p,5)}}}
+/* ---------- ปุ่มและการเชื่อมต่อ ---------- */
+/* ---------- เพลงประกอบจากจอกลาง (เครื่องนักเรียนปิดเพลงให้เองระหว่างกิจกรรม) ---------- */
+const MU='https://nonthaphathr.github.io/uploadimg/plk-music-',au={},vol=.45;let mk='',mOn=localStorage.plk_tm!=='0';
+const mWant=()=>!st||!mOn?'':st.k<0?'hub':st.k>5?'win':st.pz?'':st.k===0?'battle':st.k<5?CT[st.k-1][0]:'boss';
+setInterval(()=>{const w=mWant();if(w!==mk){mk=w;if(w){const a=au[w]??=Object.assign(new Audio(MU+w+'.mp3'),{loop:true,volume:0});if(w==='win'||w==='boss')a.currentTime=0}}
+  for(const k in au){const a=au[k];if(k===mk){if(a.paused)a.play().catch(()=>{});a.volume=Math.min(vol,a.volume+.05)}else if(!a.paused){a.volume=Math.max(0,a.volume-.06);if(!a.volume)a.pause()}}},100);
+const mBt=()=>$('mu').textContent=mOn?'ปิดเพลง':'เปิดเพลง';mBt();$('mu').onclick=()=>{mOn=!mOn;localStorage.plk_tm=mOn?'1':'0';mBt()};
+const go=f=>async()=>{try{await f()}catch(e){fail(e)}};$('nx').onclick=go(next);$('pz').onclick=go(pause);$('pl').onclick=go(plus);$('xp').onclick=go(pay);$('rs').onclick=go(again);$('fu').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+let hide;const wake=()=>{$('ctl').classList.remove('dim');document.body.classList.add('c');clearTimeout(hide);hide=setTimeout(()=>{if(st&&st.k>=0&&st.k<6&&!st.pz){$('ctl').classList.add('dim');document.body.classList.remove('c')}},3500)};['pointermove','pointerdown','keydown'].forEach(e=>addEventListener(e,wake));wake();
+try{let wl;const k=async()=>{if(!document.hidden)wl=await navigator.wakeLock?.request('screen').catch(()=>{})};k();addEventListener('visibilitychange',k)}catch{}
+let on=false;U.onAuthStateChanged(auth,go(async()=>{const u=auth.currentUser;if(on)return;if(!u||!u.email||u.email.endsWith('.firebaseapp.com')){$('sub').textContent='เข้าสู่ระบบที่ห้องครูก่อน แล้วเปิดจอกลางจากแท็บ กิจกรรมห้อง';$('ctl').hidden=true;return}if(!cid)return $('sub').textContent='เปิดจากแท็บ กิจกรรมห้อง ในห้องครู';on=true;$('ctl').hidden=false;
+  const c=await F.getDoc(F.doc(fs,'classes',cid));room=c.exists()?c.data().name:cid;D.onValue(D.ref(db,'.info/serverTimeOffset'),s=>off=+s.val()||0);
+  let a=0;const bad=e=>{ready=true;draw();fail(e)};D.onValue(ref('st'),s=>{const v=s.val(),n=v?.id!==st?.id;st=v;if(n){seen={};lead=-1}if(!a){a=1;ready=true}draw();wake()},bad);D.onValue(ref('p'),s=>{P=s.val()||{};if(st){diff();draw()}},bad);
+  // รีโมตจากห้องครูบนมือถือ
+  let first=true;D.onValue(ref('cmd'),s=>{const c=s.val();if(first){first=false;return}if(c&&act[c.a])go(act[c.a])()},()=>{});
+  setInterval(()=>{if(!ready)return;draw();if(st&&st.k>=0&&st.k<6&&!st.pz&&now()>st.end+1500)next()},250)}));
+window.S_={au,get st(){return st},next,pay,draw};
+</script>
+</body></html>

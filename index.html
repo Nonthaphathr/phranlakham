@@ -79,7 +79,7 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
 #opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.w{min-height:58px;border-radius:12px;background:linear-gradient(#fff,#fdf0cf);border:2px solid var(--gold2);box-shadow:0 4px 0 #c79a4c;font-size:25px;font-weight:700;line-height:1.35;padding:4px 6px;color:var(--ink)}
 .w:active{transform:translateY(3px);box-shadow:0 1px 0 #c79a4c}.w.ok{background:#1f7a4a;color:#fff;border-color:#0f4d2c}.w.no{background:#c22f27;color:#fff;border-color:#7a1410}.w.cut{opacity:.25;pointer-events:none}.w u{text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--bad)}.w.ok u{text-decoration-color:#ffe48a}
 #opts.three{grid-template-columns:1fr 1fr 1fr}.three .w{font-size:22px}
-#acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#acts.race{grid-template-columns:1fr 1fr}#acts.race #pot,#acts.race #eli{display:none}#acts button,#war button{height:62px;border-radius:12px;border:2px solid var(--gold);background:#1a1018;color:#fff;font-size:13px;line-height:1.2;position:relative;overflow:hidden;display:block}#acts button:disabled,#war button:disabled{filter:saturate(.35) brightness(.72)}
+#acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#acts.race{grid-template-columns:1fr 1fr}#acts.ev{grid-template-columns:1fr}#acts.ev #skl{display:none}#acts.race #pot,#acts.race #eli{display:none}#acts button,#war button{height:62px;border-radius:12px;border:2px solid var(--gold);background:#1a1018;color:#fff;font-size:13px;line-height:1.2;position:relative;overflow:hidden;display:block}#acts button:disabled,#war button:disabled{filter:saturate(.35) brightness(.72)}
 .th{position:absolute!important;left:0!important;top:50%!important;width:100%;aspect-ratio:1;transform:translateY(-50%)!important;background:url(img/skill.webp) 0 0/400% 400%}.th.it{background-image:url(img/items.webp);width:60%;left:20%!important;top:42%!important}
 #acts b,#war b{position:absolute;left:0;right:0;bottom:0;padding:9px 2px 2px;background:linear-gradient(transparent,rgba(10,4,8,.88) 55%);white-space:nowrap;text-shadow:0 1px 2px #000;font-weight:700}#acts em,#war em{position:absolute;right:3px;top:3px;font-style:normal;font-size:13px;line-height:1;padding:3px 6px;border-radius:8px;background:rgba(16,8,30,.85);color:#9ad8ff}#war em{color:#ffe08a}
 #acts u,#war u{position:absolute;inset:0;background:rgba(10,6,20,.72);transform-origin:top;transform:scaleY(0)}
@@ -102,6 +102,8 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
 @keyframes dm{0%{opacity:0;margin-top:20px;scale:.5}20%{opacity:1;scale:1.2;margin-top:0}100%{opacity:0;margin-top:-80px}}
 @media(min-aspect-ratio:1/1){#panel{left:auto;right:calc(10px + var(--sr));transform:none;width:min(440px,50vw);bottom:50%;translate:0 50%;max-height:calc(100% - 16px)}#foe{left:calc((100% - min(440px,50vw))/2);width:min(360px,calc(50vw - 150px))}#why{bottom:auto;top:50%;translate:0 -50%;margin:0;z-index:2}}
 @media(max-height:480px){#cue strong{font-size:29px}#cue p{font-size:14px;line-height:1.3}.w{min-height:46px;font-size:21px;padding:0 4px}#panel{gap:5px;padding:7px 10px}#acts button,#panel.duel #acts button,#panel.duel #war button{height:46px}#bag{bottom:56px}#chain{min-height:0;line-height:1.2}#hint{bottom:18px}#zone{top:60px}#create{gap:6px;padding-block:6px}#create .tabs button{min-height:44px}#create .fld,#create .btn{height:44px;min-height:44px}#why{padding:8px;font-size:15px;line-height:1.4}}
+/* ---------- กิจกรรมห้อง ---------- */
+#ev{position:fixed;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100% - 28px));max-height:calc(100% - 20px);overflow:auto;padding:18px;display:grid;gap:10px;text-align:center}#ev p{margin:0}#ev .big{font:400 64px/1.1 Chonburi;color:var(--lac)}.evt{font:400 25px/1.5 Chonburi;color:#fff;background:var(--k);border-radius:12px;padding:2px 10px}.evs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.evs span{background:#fff;border-radius:10px;padding:5px 2px;font-size:13px;line-height:1.35}.evs b{display:block;font-size:21px;color:var(--lac)}
 /* ---------- ฉากเปิดเกม ---------- */
 #intro{position:fixed;inset:0;z-index:22;color:#fff;text-align:center;overflow:hidden;transition:opacity .6s}#intro.out{opacity:0;pointer-events:none}#intro.load{background:radial-gradient(circle at 50% 45%,#5b1218,#1a0408 75%)}
 #intro::before,#intro::after{content:'';position:absolute;left:0;right:0;height:8%;background:#140408;top:0;z-index:1}#intro::after{top:auto;bottom:0}#intro.load::before,#intro.load::after{display:none}
@@ -149,6 +151,7 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
     <div id="acts"><button id="skl"></button><button id="ult"></button><button id="pot"></button><button id="eli"></button></div><div id="war" class="hide"></div>
   </div>
 </div>
+<div id="ev" class="leaf hide"></div>
 <div id="create" class="leaf hide"></div>
 <div id="title"><div class="bg"></div><div class="art"></div><div class="panel leaf" id="tp"><h2>กำลังเตรียมเมืองกวี…</h2></div></div>
 <div id="intro" class="load"><div id="inT"></div><div id="inW"></div><div id="inL"><img src="img/logo.webp" alt="พรานล่าคำ" width="740" height="237"></div><p id="inR">กำลังเตรียมเมืองกวี…</p><p id="inM">แตะจอเพื่อเปิดเสียง</p><button id="inS">ข้าม ›</button></div>
@@ -711,16 +714,37 @@ function makePhraseQ(p){let n=nextPh(p);const good=n.filter(q=>nextPh(q).length)
 const info=r=>R[r].f.startsWith('เสียง')?`${R[r].v}<br>เสียง${R[r].len}`:`${R[r].v} เสียง${R[r].len}<br>${R[r].f.replace(/ /g,'\u00a0')}`;
 function whyDiff(a,b){const A=R[a],B=R[b];const v=A.v!==B.v,l=A.len!==B.len,f=A.f!==B.f;if(v&&f)return'<em>สระต่างกัน</em> และ <em>ตัวสะกดต่างกัน</em>';if(v&&l)return'<em>สระสั้น–ยาวไม่เท่ากัน</em> จึงไม่คล้อง';if(v)return'<em>สระคนละเสียง</em> จึงไม่คล้อง';if(f)return'<em>ตัวสะกดคนละมาตรา</em> จึงไม่คล้อง';return'<em>เสียงต่างกัน</em>'}
 /* ============================================================
-   4) เสียง : ระนาด ฉิ่ง กลอง สังเคราะห์สด (ไม่ต้องโหลดไฟล์)
+   4) เสียง : เพลงประกอบดึงจากลิงก์ MUSIC เอฟเฟกต์สังเคราะห์สด
+   ถ้าโหลดเพลงไม่ได้ จะใช้ระนาด ฉิ่ง กลอง สังเคราะห์แทน
    ============================================================ */
+const MUSIC='https://nonthaphathr.github.io/uploadimg/plk-music-'; // + intro hub field forest river castle battle boss win + .mp3
 const snd={ctx:null,on:true,mus:true,mode:'hub',step:0,next:0,
   // iPhone ถือว่าเสียงสังเคราะห์เป็นเสียงกริ่ง ปิดเสียงเครื่องไว้ก็เงียบ จึงต้องบอกว่าเป็นเสียงสื่อ (iOS 17 ขึ้นไป รุ่นเก่ากว่าต้องเปิดเสียงกริ่ง)
   init(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(this.ctx){if(this.ctx.state!=='running')this.ctx.resume?.()?.catch?.(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();this.out=this.ctx.createDynamicsCompressor();this.out.connect(this.ctx.destination);this.mg=this.ctx.createGain();this.mg.gain.value=.8;this.mg.connect(this.out);this.sg=this.ctx.createGain();this.sg.gain.value=.8;this.sg.connect(this.out);const n=this.ctx.createBuffer(1,this.ctx.sampleRate,this.ctx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=n;this.next=this.ctx.currentTime+.1;setInterval(()=>this.tick(),90)},
   pluck(f,t,v=.2,g=this.mg,d=.55){const c=this.ctx;[[1,1,d],[3.93,.28,d*.3],[9.2,.08,d*.12]].forEach(([m,a,l])=>{const o=c.createOscillator(),e=c.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(v*a,t);e.gain.exponentialRampToValueAtTime(.0008,t+l);o.connect(e).connect(g);o.start(t);o.stop(t+l)})},
   tone(f1,f2,t,d,v,type='sine',g=this.sg){const c=this.ctx,o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(e).connect(g);o.start(t);o.stop(t+d)},
   hiss(t,d,v,f,q=1,g=this.sg,type='bandpass',f2){const c=this.ctx,s=c.createBufferSource(),b=c.createBiquadFilter(),e=c.createGain();s.buffer=this.noise;b.type=type;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);b.Q.value=q;e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(e).connect(g);s.start(t,Math.random()*.5);s.stop(t+d)},
-  tick(){const c=this.ctx;if(!c||c.state!=='running'||document.hidden)return;if(this.next<c.currentTime)this.next=c.currentTime+.05;
-    const M={hub:[.23,[0,2,4,5,4,2,3,1, 0,2,4,7,5,4,2,4, 5,7,9,7,5,4,2,1, 0,1,2,4,2,1,0,0],293.7],field:[.2,[0,1,2,4,2,4,5,4, 2,1,0,1,2,2,1,0, 4,5,7,5,4,2,4,5, 2,4,2,1,0,1,0,0],329.6],forest:[.3,[0,4,2,5,4,7,5,2, 1,4,2,0,1,2,4,1],261.6],river:[.22,[4,5,4,2,1,2,4,2, 0,2,1,4,2,5,4,2, 7,5,4,5,7,9,7,5, 4,2,1,2,0,1,0,0],277.2],castle:[.29,[0,0,1,0,3,1,0,4, 0,0,1,3,5,3,1,0],220],battle:[.145,[0,0,4,0,2,4,5,4, 0,0,4,0,7,5,4,2, 1,1,5,1,4,5,7,5, 4,5,4,2,1,2,1,0],293.7]}[this.mode]||[.25,[0],300];
+  /* ---------- เพลงจากไฟล์ ---------- */
+  hush:false,t0:0,S:{},cur:null,at:{},ZN:['hub','field','forest','river','castle'],
+  // โหลดไฟล์ไว้ก่อนได้แม้ยังไม่แตะจอ แล้วค่อยแปลงเป็นเสียงเมื่อระบบเสียงเปิด
+  load(k){const e=this.S[k]??={k,t:performance.now()};
+    if(!e.ab&&!e.buf&&!e.ing&&!e.bad){e.ing=true;fetch(MUSIC+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{e.ab=b;e.ing=false},()=>{e.ing=false;e.bad=true;setTimeout(()=>delete this.S[k],60000)})}
+    if(e.ab&&!e.dec&&this.ctx){const b=e.ab;e.dec=true;e.ab=null;this.ctx.decodeAudioData(b,x=>{e.buf=x;e.dec=false},()=>{e.dec=false;e.bad=true})}
+    return e},
+  fade(o,d){const t=this.ctx.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+d);try{o.src.stop(t+d+.05)}catch{}},
+  start(k,buf,off,d){const c=this.ctx,t=c.currentTime,src=c.createBufferSource(),g=c.createGain();src.buffer=buf;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+d);src.connect(g).connect(this.mg);src.start(t,off);this.cur={k,src,g,z:t-off,dur:buf.duration}},
+  // คืนค่า true เมื่อเพลงจากไฟล์ดูแลอยู่ (กำลังเล่น กำลังโหลด หรือปิดเพลง)
+  song(){const k=this.mode,o=this.cur,t=this.ctx.currentTime,play=this.mus&&this.on&&!this.hush;
+    if(o&&(!play||o.k!==k)){if(this.ZN.includes(o.k))this.at[o.k]=(t-o.z)%o.dur;this.fade(o,play?.7:.25);this.cur=null}
+    if(!play)return true;const e=this.load(k);if(e.bad)return false;if(!e.buf)return performance.now()-e.t<6000;
+    if(!this.cur){let p=0;if(k==='intro'){p=(performance.now()-this.t0)/1000;if(p>e.buf.duration-1)return true}else if(this.ZN.includes(k)){p=this.at[k]||0;if(p>e.buf.duration-4)p=0}
+      this.start(k,e.buf,p,k==='intro'||!p?.05:.8);
+      // เก็บเพลงที่แปลงแล้วไว้ในหน่วยความจำแค่เพลงนี้กับเพลงต่อสู้ มือถือแรมน้อยจะได้ไม่ค้าง
+      for(const x in this.S)if(x!==k&&x!=='battle'&&this.S[x].buf)delete this.S[x];if(this.ZN.includes(k)&&k!=='hub')this.load('battle')}
+    else if(k!=='intro'&&t-this.cur.z>this.cur.dur-2){this.fade(this.cur,1.9);this.start(k,e.buf,0,.4)}
+    return true},
+  tick(){const c=this.ctx;if(!c||c.state!=='running'||document.hidden)return;if(this.song())return;if(this.next<c.currentTime)this.next=c.currentTime+.05;
+    const M={hub:[.23,[0,2,4,5,4,2,3,1, 0,2,4,7,5,4,2,4, 5,7,9,7,5,4,2,1, 0,1,2,4,2,1,0,0],293.7],field:[.2,[0,1,2,4,2,4,5,4, 2,1,0,1,2,2,1,0, 4,5,7,5,4,2,4,5, 2,4,2,1,0,1,0,0],329.6],forest:[.3,[0,4,2,5,4,7,5,2, 1,4,2,0,1,2,4,1],261.6],river:[.22,[4,5,4,2,1,2,4,2, 0,2,1,4,2,5,4,2, 7,5,4,5,7,9,7,5, 4,2,1,2,0,1,0,0],277.2],castle:[.29,[0,0,1,0,3,1,0,4, 0,0,1,3,5,3,1,0],220],battle:[.145,[0,0,4,0,2,4,5,4, 0,0,4,0,7,5,4,2, 1,1,5,1,4,5,7,5, 4,5,4,2,1,2,1,0],293.7]}[{boss:'castle',intro:'battle',win:'hub'}[this.mode]||this.mode]||[.25,[0],300];
     while(this.next<c.currentTime+.28){const i=this.step%M[1].length,sc=[0,2,4,7,9],n=M[1][i],f=M[2]*2**((sc[n%5]+12*Math.floor(n/5))/12),t=this.next;if(this.mus&&this.on){if(!(i%8===7&&this.mode!=='battle')){this.pluck(f,t,.13);if(i%2===0)this.pluck(f*2,t+.004,.07);if(i%4===2)this.pluck(f,t+M[0]/2,.07)}if(i%4===0){this.pluck(M[2]/2,t,.13,this.mg,1.1);this.hiss(t,.35,.05,8200,14,this.mg)}if(i%4===2)this.hiss(t,.06,.08,7000,9,this.mg);if(this.mode==='battle'||this.mode==='castle'){if(i%4===0)this.tone(130,55,t,.22,.4,'sine',this.mg);if(i%4===3)this.tone(210,120,t,.12,.2,'sine',this.mg)}else if(i%8===0)this.tone(120,70,t,.2,.2,'sine',this.mg)}this.step++;this.next+=M[0]}},
   sfx(k,n=0){const c=this.ctx;if(!c||!this.on||c.state!=='running')return;const t=c.currentTime+.005,b=440;
     if(k==='tap')this.pluck(700,t,.16,this.sg,.12);
@@ -815,7 +839,7 @@ var net={ok:false,user:null,cls:'',last:0,off:0,srv:null,
     catch(e){console.warn('บันทึกออนไลน์ไม่สำเร็จ',e.code);if(e.code==='permission-denied'&&!again){try{const d=await F.getDoc(this.ref());this.take(d.data());await this.push(1,true)}catch(e2){if(e2.code==='permission-denied')toast('PIN ถูกเปลี่ยน ออกแล้วเข้าใหม่ด้วย PIN ใหม่จากครู')}}}},
   async board(){const F=this.F,k='plk_bd',c=this.bd;if(c&&Date.now()-c.t<300000)return c.l;const q=await F.getDocs(F.query(F.collection(this.fs,'boards',this.cls,'cards'),F.orderBy('txp','desc'),F.limit(20)));const l=q.docs.map(d=>({id:d.id,...d.data()}));this.bd={t:Date.now(),l};return l},
   rtOn(){clearTimeout(this.rt);if(this.db)this.D.goOnline(this.db)},
-  rtIdle(){clearTimeout(this.rt);this.rt=setTimeout(()=>{if(this._db&&!this.ul&&!(B&&(B.o?.id||B.kind==='raid')))this.D.goOffline(this._db);else if(this._db&&!this.ul)this.rtIdle()},9000)},
+  rtIdle(){clearTimeout(this.rt);this.rt=setTimeout(()=>{if(this._db&&!this.ul&&!EV&&!(B&&(B.o?.id||B.kind==='raid')))this.D.goOffline(this._db);else if(this._db&&!this.ul&&!EV)this.rtIdle()},9000)},
   async out(){if(this.user){this.last=0;await this.push(1);this.leave();await this.A.signOut(this.auth);this.user=null}},
   r(p){return this.D.ref(this.db,p)},
   // ----- ห้องดวล -----
@@ -1208,13 +1232,13 @@ function placeFight(fx0,fz0,hx,hz,dist){ // หาตำแหน่งยืน
   const base=Math.atan2(hx-fx0,hz-fz0);let best=null;for(let i=0;i<16;i++){const a=base+(i%2?1:-1)*Math.ceil(i/2)*.39,x=fx0+Math.sin(a)*dist,z=fz0+Math.cos(a)*dist;let sc=i*.4;if(blocked(zone,x,z,.5))sc+=50;for(const k of[1.6,3.2,5])if(zone.cols.some(c=>Math.hypot(c[0]-(x+Math.sin(a)*k),c[1]-(z+Math.cos(a)*k))<c[2]+.9))sc+=7;if(!portrait()){const sz=B?.size||0,D=6+sz*2.3,ux=-Math.sin(a),uz=-Math.cos(a);sc+=6*occHit(new V3(x+(fx0-x)*.45-uz*D-ux*3,2.7+sz*.7,z+(fz0-z)*.45+ux*D-uz*3),new V3((x+fx0)/2,1.2,(z+fz0)/2))}else{const cx=x+Math.sin(a)*4.6,cz=z+Math.cos(a)*4.6;sc+=6*occHit(new V3(cx,3.6,cz),new V3((x+fx0)/2,1.2,(z+fz0)/2))}if(!best||sc<best.sc)best={x,z,sc}}return best}
 function startBattle(m,o={}){
   if(B)return;snd.init();const kind=o.kind||(m.boss?'boss':'mon'),race=kind==='duel'||kind==='raid';const M=race&&kind==='duel'?null:MONS[m.id];dayCheck();inp.joy=null;inp.x=inp.y=0;stick.style.cssText='';stick.firstElementChild.style.transform='';
-  const Z=zone.Z,pool=race?[...new Set([...window.ZONE_RIMES.forest,...window.ZONE_RIMES.river])]:window.ZONE_RIMES[curZone];
+  const Z=zone.Z,pool=o.pool||(race?[...new Set([...window.ZONE_RIMES.forest,...window.ZONE_RIMES.river])]:window.ZONE_RIMES[curZone]);
   const lvk=race?0:m.lv-(Z.lv||1);const mhp=race?(kind==='duel'?DHP:1e9):Math.round(M.hp*(1+(m.boss?0:.07*lvk)));
-  B={m,kind,race,own:race,foe:m.a,size:race&&kind==='duel'?0:(M.s-1)*2.1,s:M?M.s:1,mhp,fhp:mhp,hp:race?DHP:Math.min(ME.hp??maxHp(),maxHp()),max:race?DHP:maxHp(),mp:race?50:60,en:race?0:ME.cls==='poet'?20:0,combo:0,best:0,round:0,links:0,chain:[],pool,rq:o.seed?seeded(o.seed):Math.random,o,wrongs:[],right:0,miss:0,shield:false,forgive:ME.cls==='healer',end:false,zoom:0,dealt:0,T:race?(kind==='duel'?DT:60):0,rev:m.rev?ME.rev.map(x=>x.r):null,
+  B={m,kind,race,own:race,foe:m.a,size:race&&kind==='duel'?0:(M.s-1)*2.1,s:M?M.s:1,mhp,fhp:mhp,hp:race?DHP:Math.min(ME.hp??maxHp(),maxHp()),max:race?DHP:maxHp(),mp:race?50:60,en:race?0:ME.cls==='poet'?20:0,combo:0,best:0,round:0,links:0,chain:[],pool,rq:o.seed?seeded(o.seed):Math.random,o,wrongs:[],right:0,miss:0,shield:false,forgive:ME.cls==='healer',end:false,zoom:0,dealt:0,T:race?(kind==='duel'?DT:o.T||60):0,rev:m.rev?ME.rev.map(x=>x.r):null,
     atk:race?10:atkOf(),fatk:race?0:M.atk*(1+.06*lvk)};
   if(B.hp<=0)B.hp=B.max;const f=m.a.group.position,dist=3.7+B.size*.75;const p=placeFight(f.x,f.z,pos.x,pos.z,dist);pos.set(p.x,0,p.z);hero.group.position.copy(pos);hero.group.position.y=f.y;heroYaw=Math.atan2(f.x-p.x,f.z-p.z);hero.group.rotation.y=heroYaw;m.a.group.rotation.y=heroYaw+Math.PI;
   mons.forEach(q=>{if(q!==m)q.a.group.visible=Math.hypot(q.x-f.x,q.z-f.z)>12});npcs.forEach(n=>n.a.group.visible=false);hero.play('idle');m.a.play('idle');m.a.group.children.forEach(c=>{if(c.isSprite)c.visible=false});
-  mode='battle';snd.mode='battle';snd.step=0;$('#hud').classList.add('hide');$('#bt').classList.remove('hide');$('#why').classList.add('hide');$('#foe b').textContent=kind==='duel'?(o.lv?titleOf(o.lv)+' ':'')+o.name:M.th+(kind==='raid'?'':'  Lv.'+m.lv);$('#run').classList.toggle('hide',kind==='duel');camYaw.t=camYaw.v=heroYaw;
+  mode='battle';snd.mode=kind==='boss'||kind==='raid'?'boss':'battle';snd.step=0;$('#hud').classList.add('hide');$('#bt').classList.remove('hide');$('#why').classList.add('hide');$('#foe b').textContent=kind==='duel'?(o.lv?titleOf(o.lv)+' ':'')+o.name:M.th+(kind==='raid'?'':'  Lv.'+m.lv);$('#run').classList.toggle('hide',kind==='duel'||!!o.ev);$('#acts').classList.toggle('ev',!!o.ev);$('#stat').classList.toggle('hide',!!o.ev);camYaw.t=camYaw.v=heroYaw;
   const c=CLASSES[ME.cls];$('#skl').innerHTML=`<i class="th s1" style="${IX(...SKI[ME.cls])}"></i><em>${c.skill.mp}</em><b>${c.skill.n}</b>`;$('#ult').innerHTML=`<i class="th s1" style="${IX(...ULI[ME.cls])}"></i><u></u><b>ร้อยวลี</b>`;B.Tm=B.T;B.got=0;bagOff();warInit();$('#acts').classList.toggle('race',race);m.a.group.visible=true;
   m.a.once('cheer',1.3);yan(m.a.group.position,0xffe0a0,0xff3a1a,4*B.s,1.5);gRing(m.a.group.position,0xffe0a0,0xff3a1a,6*B.s,.6);emit(m.a.group.position,{n:22,tile:TL.smoke,col:[0x4a1030,0x8a2040],sp:2,rad:B.s,up:2,size:1.3,life:.9,grav:.8,grow:.8,op:1,a:.7});hudBt();$('#cue p').textContent=race?'เตรียมตัว…':'ปีศาจคำหลงปรากฏตัว!';$('#cue strong').textContent=race?'พร้อม!':'สู้!';$('#opts').innerHTML='';$('#chain').textContent='';B.lock=true;later(race?1500:1000,()=>{B.t0=T;B.live=true;nextRound()});
 }
@@ -1229,7 +1253,7 @@ function nextRound(){if(!B||B.end)return;$('#why').classList.add('hide');B.round
   B.lastR=r;const gh=B.w?.ghost>0;if(gh)B.w.ghost--;const n=gh||((curZone==='river'||curZone==='castle'||(net.gr>=2&&curZone==='forest')||net.gr>=4)&&!B.race)?6:4;const q=makeQ(r,cue,[...new Set([...B.pool,'aa','ii'])],n,B.race?B.rq:Math.random);q.type='atk';B.q=q;if(!B.chain.length)B.chain=[q.cue];
   $('#cue p').textContent='คำใดคล้องจองกับ';$('#cue strong').textContent=q.cue;$('#chain').textContent=B.chain.length>1?B.chain.join(' › '):'';B.lim=B.left=limit();choose(q.opts,n===6?'three':'',answer);if(B.w){if(B.w.wind>T)B.w.wt=.6;if(B.w.eye>0){B.w.eye--;cutDecoys(1)}}hudBt()}
 function answer(o,b){if(!B||B.lock||B.end)return;B.lock=true;const q=B.q;if(o.r===q.r){b.classList.add('ok');good(o.w,q.r)}else{b?.classList.add('no');[...$('#opts').children].forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});wrong(q.cue,q.r,o)}hudBt()}
-function learn(r,ok,w){if(ok){ME.st.right++;ME.day.right++;ME.book[r]=(ME.book[r]||0)+1;if(ME.rev.length){const i=ME.rev.findIndex(x=>x.r===r);if(i>=0&&B.rev)ME.rev.splice(i,1)}}else{ME.st.wrong++;ME.miss[r]=(ME.miss[r]||0)+1;if(!ME.rev.some(x=>x.r===r)&&ME.rev.length<12)ME.rev.push({r})}}
+function learn(r,ok,w){if(B?.o.ev)evScore(r,ok);if(ok){ME.st.right++;ME.day.right++;ME.book[r]=(ME.book[r]||0)+1;if(ME.rev.length){const i=ME.rev.findIndex(x=>x.r===r);if(i>=0&&B.rev)ME.rev.splice(i,1)}}else{ME.st.wrong++;ME.miss[r]=(ME.miss[r]||0)+1;if(!ME.rev.some(x=>x.r===r)&&ME.rev.length<12)ME.rev.push({r})}}
 function good(w,r){B.right++;B.combo++;B.best=Math.max(B.best,B.combo);B.links++;B.cueNext=w;B.chain.push(w);learn(r,true);$('#chain').textContent=B.chain.join(' › ');
   const c=ME.cls,spd=B.race?Math.max(0,1-(T-(B.qT||B.t0))/5):B.left/B.lim;B.qT=T;let d=B.atk*(1+Math.min(12,B.combo-1)*(c==='warrior'?.13:.08))*(1+spd*(c==='archer'?.6:.22))*(.94+Math.random()*.12);B.en=Math.min(100,B.en+(c==='poet'?19:13)*(B.race?1:1+perk('ult')));B.mp=Math.min(100,B.mp+6);
   if(c==='healer'&&B.hp<B.max){const h=B.race?3:Math.round(B.max*.05);B.hp=Math.min(B.max,B.hp+h);popText('+'+h,chest(hero),'heal')}
@@ -1280,14 +1304,14 @@ const capT=g=>g.full?'<br><b>ครบ '+XPCAP+' XP ของวันนี้�
 function gain(xp,gold){xp=Math.round(xp*(1+perk('xp')));const room=Math.max(0,XPCAP-ME.day.xp),full=xp>=room;xp=Math.min(xp,room);ME.day.xp+=xp;ME.txp+=xp;gold=Math.round(gold*(1+.1*ME.sk.gold+perk('gold')));ME.gold+=gold;const o=ME.lv;setLv();const up=ME.lv-o;return{xp,gold,up,full,rank:titleI(ME.lv)>titleI(o)}}
 function setLv(){const t=ME.txp+(net.srv?.bx||0),o=ME.lv;ME.lv=Math.max(1,lvOf(t));ME.xp=t-xpSum(ME.lv);if(ME.lv>o){ME.sp+=ME.lv-o;ME.hp=null}if(titleI(ME.lv)!==titleI(o)&&mode==='world')refreshHero()}
 const rankH=g=>g.rank?`<div class="item" style="background:#fff2c0"><span class="ico star20" style="--c:#${TITLES[titleI(ME.lv)][3].toString(16).padStart(6,'0')}">★</span><div><b>ได้ฉายาใหม่ “${titleOf(ME.lv)}”</b><small>${TITLES[titleI(ME.lv)][2]} · ดูได้ที่เมนู เกียรติยศ</small></div></div>`:'';
-function win(){if(B.end)return;B.end=true;B.fhp=0;hudBt();slow=.5;stop(.1);B.foe.once('die',1,null,true);if(!B.race)fxDie(B.foe,B.s,B.kind==='boss');if(B.kind==='duel'){later(1100,raceEnd2);return}snd.sfx('win');later(500,()=>{hero.once('cheer',1.1);burst(chest(hero),0xffe48a,60,5)});
+function win(){if(B.end)return;B.end=true;B.fhp=0;hudBt();slow=.5;stop(.1);B.foe.once('die',1,null,true);if(!B.race)fxDie(B.foe,B.s,B.kind==='boss');if(B.kind==='duel'){later(1100,raceEnd2);return}snd.sfx('win');if(B.kind==='boss')snd.mode='win';later(500,()=>{hero.once('cheer',1.1);burst(chest(hero),0xffe48a,60,5)});
   ME.st.win++;ME.day.win++;ME.st.combo=Math.max(ME.st.combo,B.best);ME.day.combo=Math.max(ME.day.combo,B.best);const m=B.m,boss=B.kind==='boss',first=boss&&!ME.boss[curZone];ME.hp=Math.max(1,Math.round(B.hp));if(boss)ME.boss[curZone]=(ME.boss[curZone]||0)+1;
   const acc=B.right/Math.max(1,B.right+B.miss),g=gain((boss?(first?150:40)+m.lv:14+m.lv*.8)+B.best*2,((boss?160:12)+m.lv*(boss?12:3))*(m.rev?2:1)*(first?1.6:1));let drop='';if(Math.random()<(boss?1:.22)){const k=pick(['pot','pot','eli','scr','fan','bomb',boss?'com':'pot']);ME.it[k]++;drop=ITEMS[k].n}const ga=first&&BOSSACC[m.id];if(ga){if(ME.acc.includes(ga)){ME.gold+=300}else{ME.acc.push(ga);const e=ME.eq.indexOf('');if(e>=0)ME.eq[e]=ga}}save(boss);
   const nx=ZORDER[ZORDER.indexOf(curZone)+1];later(boss?2300:1700,()=>{result(boss?'ปราบหัวหน้าสำเร็จ!':'ปราบสำเร็จ!',`<div class="item"><span class="ico" style="${IX(3,3)}"></span><div>ได้ ${g.gold} เบี้ยทอง และประสบการณ์ ${g.xp}<small>${drop?'พบ'+drop+' 1 ชิ้น · ':''}คอมโบสูงสุด ${B.best} · แม่นยำ ${Math.round(acc*100)}%${capT(g)}</small></div></div>${g.up?`<div class="item" style="background:#fff2c0"><div><b>เลเวลอัป! ถึงเลเวล ${ME.lv}</b><small>พลังชีวิตเต็ม และได้แต้มทักษะ ${g.up} แต้ม</small></div></div>`:''}${rankH(g)}${ga?`<div class="item" style="background:#fff2c0">${ACCS[ga].h}<div><b>สมบัติหัวหน้า: ${ACCS[ga].n}</b><small>${ACCS[ga].d} · ดูได้ที่ร้านค้า แท็บเครื่องประดับ</small></div></div>`:''}${first&&nx?`<div class="item"><div><b>เปิดเส้นทางใหม่: ${ZONES[nx].th}</b><small>ไปได้จากแผนที่</small></div></div>`:''}${first&&!nx?'<div class="item"><div><b>เสียงสัมผัสกลับคืนเมืองกวีแล้ว!</b><small>ท่านคือสุดยอดพรานล่าคำ กลับมาท้าหัวหน้าทั้งสี่ซ้ำได้เสมอ</small></div></div>':''}${review()}`,()=>{const i=mons.indexOf(m);if(!boss&&i>=0){scene.remove(m.a.group);mons.splice(i,1);const z=zone;setTimeout(()=>{if(zone===z)spawnMon()},9000)}endBattle()});if(g.up){snd.sfx('lv');fxLevel()}else snd.sfx('coin')})}
 const review=()=>{const u=[...new Map(B.wrongs.map(w=>[w.r,w])).values()].slice(0,4);return u.length?`<h3>เสียงที่ควรทบทวน</h3>${u.map(w=>`<div class="item"><div><b>${info(w.r).replace('<br>',' ')}</b><small>${shuffle(R[w.r].list).slice(0,5).map(esc).join('  ')}</small></div></div>`).join('')}`:''};
 function lose(){if(B.end)return;B.end=true;snd.sfx('lose');hero.once('die',1,null,true);ME.hp=Math.round(maxHp()*.6);ME.st.combo=Math.max(ME.st.combo,B.best);save();later(1500,()=>result('ล้มแล้วลุกใหม่ได้',`<div class="item"><div>ไม่เสียของและเบี้ยทอง<small>คำที่พลาดจะกลับมาเป็น “ปีศาจล้างแค้น” ชนะแล้วได้เบี้ยทอง 2 เท่า</small></div></div>${review()}`,()=>{endBattle();pos.set(...[zone.Z.spawn[0],0,zone.Z.spawn[1]])}))}
-function raceEnd(){if(!B||B.end)return;if(B.kind==='duel')return raceEnd2();B.end=true;snd.sfx('win');hero.once('cheer');const d=B.dealt;const g=gain(20+B.right*2,20+B.right*3);save(true);if(net.user)net.raidHit(d).catch(()=>toast('ส่งคะแนนไม่สำเร็จ ลองใหม่อีกครั้ง'));later(900,()=>result('ร่วมปราบบอสประจำห้อง',`<div class="item"><div><b>ทำความเสียหาย ${d.toLocaleString()} แต้ม</b><small>เลือกถูก ${B.right} ครั้ง · ได้ ${g.gold} เบี้ยทอง และ ${g.xp} XP${capT(g)}</small></div></div>${rankH(g)}${review()}`,()=>endBattle(true)))}
-function raceEnd2(){if(!B)return;const first=!B.end;B.end=true;if(B.o.id){net.hit(B.o.id,B.dealt);net.hp(B.o.id,B.hp)}later(B.o.id&&first?900:300,()=>{const mine=Math.max(0,Math.round(B.hp)),his=Math.max(0,Math.round(B.o.id&&B.fh!=null?B.fh:B.fhp)),w=mine>his,eq=mine===his;hero.once(w?'cheer':'hit');snd.sfx(w?'win':'lose');if(!eq)w?ME.st.dw++:ME.st.dl++;const g=gain(w?30:15,w?40:15);save(true);B.wEnd=1;result(eq?'เสมอกัน!':w?'ชนะการประลอง!':'ครั้งนี้ยังไม่ชนะ',`<div class="item"><div><b>${esc(ME.nick)} ${mine} : ${his} ${esc(B.o.name)}</b><small>พลังชีวิตที่เหลือ · ใช้ของศึก ${B.w?.used||0} ครั้ง<br>เลือกถูก ${B.right} ครั้ง พลาด ${B.miss} ครั้ง · ได้ ${g.gold} เบี้ยทอง และ ${g.xp} XP${capT(g)}</small></div></div>${rankH(g)}${review()}`,()=>endBattle(true))})}
+function raceEnd(){if(!B||B.end)return;if(B.kind==='duel')return raceEnd2();if(B.o.ev)return evStop();B.end=true;snd.sfx('win');snd.mode='win';hero.once('cheer');const d=B.dealt;const g=gain(20+B.right*2,20+B.right*3);save(true);if(net.user)net.raidHit(d).catch(()=>toast('ส่งคะแนนไม่สำเร็จ ลองใหม่อีกครั้ง'));later(900,()=>result('ร่วมปราบบอสประจำห้อง',`<div class="item"><div><b>ทำความเสียหาย ${d.toLocaleString()} แต้ม</b><small>เลือกถูก ${B.right} ครั้ง · ได้ ${g.gold} เบี้ยทอง และ ${g.xp} XP${capT(g)}</small></div></div>${rankH(g)}${review()}`,()=>endBattle(true)))}
+function raceEnd2(){if(!B)return;const first=!B.end;B.end=true;if(B.o.id){net.hit(B.o.id,B.dealt);net.hp(B.o.id,B.hp)}later(B.o.id&&first?900:300,()=>{const mine=Math.max(0,Math.round(B.hp)),his=Math.max(0,Math.round(B.o.id&&B.fh!=null?B.fh:B.fhp)),w=mine>his,eq=mine===his;hero.once(w?'cheer':'hit');snd.sfx(w?'win':'lose');if(w)snd.mode='win';if(!eq)w?ME.st.dw++:ME.st.dl++;const g=gain(w?30:15,w?40:15);save(true);B.wEnd=1;result(eq?'เสมอกัน!':w?'ชนะการประลอง!':'ครั้งนี้ยังไม่ชนะ',`<div class="item"><div><b>${esc(ME.nick)} ${mine} : ${his} ${esc(B.o.name)}</b><small>พลังชีวิตที่เหลือ · ใช้ของศึก ${B.w?.used||0} ครั้ง<br>เลือกถูก ${B.right} ครั้ง พลาด ${B.miss} ครั้ง · ได้ ${g.gold} เบี้ยทอง และ ${g.xp} XP${capT(g)}</small></div></div>${rankH(g)}${review()}`,()=>endBattle(true))})}
 function endBattle(own){if(!B)return;const b=B;b.end=true;fxClear();warOff();bagOff();undress(b.foe);b.foe.group.scale.setScalar(1);if(b.kind!=='duel'&&b.kind!=='raid'&&b.hp>0&&b.fhp>0){ME.hp=Math.max(1,Math.round(b.hp))}if(b.own)scene.remove(b.foe.group);else{b.foe.base=null;b.foe.play('idle');b.foe.group.children.forEach(c=>{if(c.isSprite)c.visible=true});if(!b.m.boss){b.m.hx=b.m.x;b.m.hz=b.m.z}}b.o.off?.();B=null;if(b.kind==='duel'||b.kind==='raid')net.rtIdle();tw.length=0;npcs.forEach(n=>n.a.group.visible=true);hero.base=null;hero.play('idle');$('#bt').classList.add('hide');$('#hud').classList.remove('hide');mode='world';snd.mode=curZone;graceT=T+3.2;if(blocked(zone,pos.x,pos.z))pos.set(zone.Z.spawn[0],0,zone.Z.spawn[1]);save();hud();bossUp(zone.Z.boss)}
 /* ---------- เริ่มดวล ---------- */
 function startDuel(o){const K=heroKey(o.cls,o.girl);if(HERO[K]||o.ld)return duelGo(o);let go=()=>{go=()=>{};if(!B)duelGo(o)};loadHero(K).then(()=>go(),()=>go());setTimeout(()=>go(),4000)}
@@ -1345,6 +1369,52 @@ function warStep(dt){const w=B.w,f=B.f,o=$('#opts');o.classList.toggle('fog',w.f
 function warSync(d,uid){if(!B)return;const his=+d.s?.[uid]||0;if(his>B.got+.5){const x=his-B.got;B.got=his;if(!B.end)rivalHit(x)}const h=d.h?.[uid];if(h!=null&&h!==B.fh){B.fh=h;B.fhp=+h;hudBt();if(B.fhp<=0&&!B.end&&B.live)return win()}
   const e=d.e?.[uid]||{};B.seen??=new Set();for(const k of Object.keys(e).sort())if(!B.seen.has(k)){B.seen.add(k);warNet(e[k])}}
 /* ============================================================
+   7.6) กิจกรรมห้อง "ศึกชิงเมืองกวี" ฝั่งนักเรียน
+   ครูคุมจาก teacher-screen.html ทุกอย่างเดินตาม events/{ห้อง}/st
+   st = {id, k ช่วง, t0 เริ่ม, end จบ, pz เวลาที่เหลือตอนพัก, tn จำนวนทัพ, z แดน, hard เสียงที่ห้องพลาด, cap เมืองที่ยึด, win}
+   k : -1 รวมพล, 0 ล่าคำ, 1–4 ชิงเมือง, 5 จอมยักษ์, 6 สรุป
+   ============================================================ */
+const EVT=[['ทัพครุฑ','#c8322e'],['ทัพนาค','#1f8a4c'],['ทัพหงส์','#d08a10'],['ทัพสิงห์','#2a62b8']];
+const EVK=k=>k<0?'รวมพล':k===0?'ล่าคำ':k<5?`ชิงเมือง รอบที่ ${k}`:k===5?'ศึกจอมยักษ์':'สรุปผล';
+let EV=null;
+const evNow=()=>Date.now()+(EV?.off||0);
+const evOn=()=>EV&&EV.st&&!EV.st.pz&&EV.st.k>=0&&EV.st.k<=5&&evNow()>=EV.st.t0&&evNow()<EV.st.end;
+async function evJoin(){
+  if(EV)return;if(!net.user||!net.db)return modal('กิจกรรมห้อง','<div class="item"><div><b>เข้าเกมด้วย ID นักเรียนก่อน</b><small>กิจกรรมห้องแบ่งทัพและนับคะแนนตามห้องเรียน</small></div></div>');
+  closeModal();snd.hush=true;/* เพลงดังจากจอกลางที่เดียว เครื่องนักเรียนมีแต่เสียงเอฟเฟกต์ */const sid=net.sid,cid=sid.slice(0,-2),D=net.D;EV={cid,sid,st:null,off:0,un:[],me:null,dirty:false,last:0,bl:100};net.rtOn();evDraw();
+  EV.un.push(D.onValue(net.r('.info/serverTimeOffset'),s=>{if(EV)EV.off=+s.val()||0}));
+  EV.un.push(D.onValue(net.r(`events/${cid}/bl`),s=>{if(EV)EV.bl=s.val()??100}));
+  // เน็ตหลุดแล้วกลับมา ต้องบอกครูใหม่ว่ายังอยู่
+  EV.un.push(D.onValue(net.r('.info/connected'),s=>{if(s.val()&&EV?.me){evBye();EV.dirty=true}}));
+  EV.un.push(D.onValue(net.r(`events/${cid}/st`),async s=>{const v=s.val(),E=EV;if(!E)return;const nw=v&&v.id!==E.st?.id;E.st=v;
+    if(nw){E.me=null;let o=null;try{o=(await D.get(net.r(`events/${cid}/p/${sid}`))).val()}catch{}if(EV!==E||E.st?.id!==v.id)return;
+      E.tm=(parseInt(sid.slice(-2),10)-1)%v.tn;E.me=o&&o.e===v.id?{...o,q:o.q||{},m:o.m||{}}:{e:v.id,s:0,r:0,w:0,cb:0,q:{},m:{}};Object.assign(E.me,{n:ME.nick,c:ME.cls,g:ME.girl?1:0,tm:E.tm,on:true});evBye();E.dirty=true}
+    evDraw()},()=>{if(EV){evLeave();toast('เข้ากิจกรรมไม่ได้ แจ้งครูให้ตรวจกฎของระบบ')}}));
+  EV.iv=setInterval(evTick,250)}
+const evBye=()=>net.D.onDisconnect(net.r(`events/${EV.cid}/p/${EV.sid}/on`)).set(false).catch?.(()=>{});
+function evLeave(){const E=EV;if(!E)return;clearInterval(E.iv);E.un.forEach(f=>f&&f());if(E.me)net.D.set(net.r(`events/${E.cid}/p/${E.sid}/on`),false).catch(()=>{});EV=null;snd.hush=false;if(B?.o.ev)evStop();$('#ev').classList.add('hide');if(curZone!=='hub')setZone('hub');save(true);net.rtIdle()}
+function evTick(){const E=EV;if(!E)return;const S=E.st;
+  if(E.me&&E.dirty&&Date.now()-E.last>1500){E.dirty=false;E.last=Date.now();net.D.set(net.r(`events/${E.cid}/p/${E.sid}`),E.me).catch(()=>{E.dirty=true})}
+  if(B?.o.ev&&(!evOn()||B.o.ev!==S.k+1))evStop();
+  if(E.me&&evOn()&&!B&&!E.load&&mode==='world')evFight();
+  if(!B)evDraw();else if(B.o.ev===6)$('#foe i').style.width=E.bl+'%'}
+// ช่วงชิงเมืองใช้เสียงประจำแดน ช่วงจอมยักษ์ใช้เสียงที่ทั้งห้องพลาดบ่อย
+function evFight(){const S=EV.st,k=S.k,z=k===0?'field':S.z||'castle',id=k===0?pick(['scare','takhon']):ZONES[z].boss,Z=window.ZONE_RIMES,hard=(S.hard||[]).filter(r=>R[r]);EV.load=true;
+  const go=()=>{if(!EV||!EV.load)return;EV.load=false;if(!evOn()||EV.st.k!==k||B)return;closeModal();$('#ev').classList.add('hide');if(curZone!==z)setZone(z,true);mons.forEach(m=>scene.remove(m.a.group));mons=[];
+    const a=makeMon(id);a.group.position.set(0,0,-20);scene.add(a.group);pos.set(0,0,-14);
+    startBattle({a,x:0,z:-20,id,lv:0},{kind:'raid',ev:k+1,T:Math.max(1,(S.end-evNow())/1000),pool:k===5&&hard.length?hard:k===0?[...new Set([...Z.field,...Z.forest])]:Z[z]});$('#foe b').textContent=`${EVK(k)} · ${EVT[EV.tm][0]}`};
+  if(k===0||HERO[id])return go();loadHero(id).then(go,go);setTimeout(go,4000)}
+function evStop(){B.end=true;endBattle(true);evDraw()}
+// คะแนนเท่ากันทุกอาชีพทุกเลเวล : ถูก 10 คอมโบเพิ่มได้ 10 ความเร็วเพิ่มได้ 5
+function evScore(r,ok){const M=EV?.me;if(!M)return;const q=M.q['k'+(B.o.ev-1)]??={s:0,r:0,w:0};if(ok){const sp=B.q?.type==='atk'?Math.round(5*Math.max(0,1-(T-(B.qT||B.t0))/6)):0,p=10+Math.min(10,Math.max(0,B.combo-1))+sp;M.s+=p;q.s+=p;M.r++;q.r++;M.cb=Math.max(M.cb,B.combo)}else{M.w++;q.w++;M.m[r]=(M.m[r]||0)+1}EV.dirty=true;$('#foe b').textContent=`${EVT[EV.tm][0]} · ${M.s.toLocaleString()} คะแนน`}
+function evDraw(){const e=$('#ev'),E=EV;if(!E||B)return;const S=E.st,n=evNow(),left=S?Math.max(0,Math.ceil(((S.t0>n?S.t0:S.end)-n)/1000)):0,t=E.me?EVT[E.tm]:null;let h;
+  if(!S||!E.me)h=`<h2>ศึกชิงเมืองกวี</h2><p>${S===null&&E.st===null?'รอครูเปิดกิจกรรมของห้องนี้':'กำลังเข้าทัพ…'}</p>`;
+  else{const mine=Object.values(S.cap||{}).filter(x=>x===E.tm+1).length;h=`<div class="evt" style="--k:${t[1]}">${t[0]}</div>`+(S.k<0?`<h2>รวมพลแล้ว</h2><p>ดูชื่อของเราบนจอหน้าห้อง แล้วรอครูเริ่ม</p>`
+    :S.k>5?`<h2>${S.win===E.tm+1?'ทัพของเราชนะ!':'จบศึกแล้ว'}</h2><p>${S.win?`ผู้ชนะคือ ${EVT[S.win-1][0]}`:''}</p>`
+    :S.pz?`<h2>พักสักครู่</h2><p>ดูจอหน้าห้อง</p>`:S.t0>n?`<h2>${EVK(S.k)}</h2><p>${S.k===0?'ตอบคำคล้องจองให้ได้มากที่สุด':S.k<5?`ชิง${ZONES[S.z].th} ทัพที่ได้คะแนนเฉลี่ยสูงสุดได้เมืองนี้`:'ทั้งห้องช่วยกันปราบพญายักษ์พิฆาตวลี'}</p><b class="big">${left}</b>`:`<h2>${left?'กำลังเข้าสนาม…':'หมดเวลา'}</h2><p>ดูผลบนจอหน้าห้อง</p>`)
+    +`<div class="evs"><span><b>${E.me.s.toLocaleString()}</b>คะแนน</span><span><b>${E.me.r}</b>คำที่ถูก</span><span><b>${E.me.cb}</b>คอมโบสูงสุด</span><span><b>${mine}</b>เมืองของทัพ</span></div>`}
+  h+=`<button class="btn alt" id="evX">ออกจากกิจกรรม</button>`;if(E.h!==h){E.h=h;e.innerHTML=h;$('#evX').onclick=()=>{snd.sfx('tap');if(!EV?.st||EV.st.k<0||EV.st.k>5||EV.sure)return evLeave();EV.sure=1;toast('กดอีกครั้งเพื่อออก กลับเข้ามาใหม่ได้ คะแนนไม่หาย')}}e.classList.remove('hide')}
+/* ============================================================
    7.8) เปิดจากลิงก์ และติดตั้งเป็นแอป
    ============================================================ */
 const UA=navigator.userAgent,iOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isApp=()=>{try{return matchMedia('(display-mode:standalone)').matches||navigator.standalone===true}catch{return false}};
@@ -1364,22 +1434,22 @@ const instBtn=()=>isApp()||location.protocol==='file:'?'':'<button class="btn al
 const INB=[['bTakhon','แดนทุ่งนาข้าวขวัญ','#8a4a08'],['bMonkey','แดนป่าหิมพานต์','#14603a'],['bCroc','แดนตลาดน้ำเสียงพ้อง','#144a7a'],['bYak','แดนปราสาทหินทศเสียง','#7c1418']];
 const INH=[['archer',1],['warrior',0],['healer',1],['poet',0]];
 // เล่นครั้งเดียวต่อการเปิดหนึ่งรอบ (รีเฟรชแล้วไม่เล่นซ้ำ) และไม่เล่นเมื่อเครื่องตั้งลดการเคลื่อนไหว
-const introWant=()=>!!window.INTRO&&!inApp;
+const introWant=()=>!!window.INTRO&&!inApp&&!QS.has('ev');
 let IN=null;
 const introSay=(t,k,side)=>{const e=$('#inT');e.classList.remove('go');e.classList.toggle('side',!!side);if(!t)return;e.style.setProperty('--k',k||'transparent');e.innerHTML=t;void e.offsetWidth;e.classList.add('go')};
 const introEnd=()=>{if(!IN)return;const done=IN.done;clearTimeout(IN.wd);IN=null;fxClear();tw.length=0;shake=slow=0;const e=$('#intro');$('#inW').style.opacity=1;
   setTimeout(()=>{mode='title';$('#title').classList.remove('hide');setZone('hub',true);done();e.classList.add('out');setTimeout(()=>{e.classList.add('hide');e.classList.remove('out','logo');$('#inW').style.opacity=0},650)},260)};
 async function introPlay(done){
-  const e=$('#intro');e.className='load';introSay('');
+  const e=$('#intro');e.className='load';introSay('');snd.load('intro');
   // รอโมเดลบอสไม่เกิน 7 วินาที เน็ตช้ากว่านั้นข้ามไปหน้าแรกเลย รอบหน้าไฟล์อยู่ในเครื่องแล้ว
   const ok=await Promise.race([Promise.all(INB.map(b=>loadHero(b[0]))).then(()=>true,()=>false),new Promise(r=>setTimeout(r,7000,false))]);
   if(!ok||INH.some(([c,g])=>!HERO[heroKey(c,g)])){e.classList.add('hide');$('#title').classList.remove('hide');return done()}
-  mode='intro';setZone('castle',true);mons.forEach(m=>scene.remove(m.a.group));mons=[];if(hero)hero.group.visible=false;pos.set(0,0,-18);snd.mode='battle';
+  mode='intro';setZone('castle',true);mons.forEach(m=>scene.remove(m.a.group));mons=[];if(hero)hero.group.visible=false;pos.set(0,0,-18);
   const add=(a,x,z,ry)=>{a.group.position.set(x,0,z);a.group.rotation.y=ry;a.play('idle');scene.add(a.group);mons.push({a,x,z});return a};
   const P=portrait(),D=INB.map(([id],i)=>add(makeMon(id),(P?[-2.9,-1.05,3,1.05]:[-4.6,-1.7,4.7,1.5])[i],[-23.4,-25.2,-23.4,-25.8][i],0));
   const A=INH.map(([c,g],i)=>add(makeHero(c,g,{skin:0,tier:1,weapon:2}),(P?[-1.5,-.62,.62,1.5]:[-3,-1.05,1.05,3])[i],(P?[-14.5,-13.4,-13.4,-14.5]:[-13.4,-14.2,-14.2,-13.4])[i],Math.PI));
   // วาดทุกตัวหนึ่งครั้งหลังม่าน ให้การ์ดจอเตรียมภาพเสร็จก่อนเริ่ม กันกระตุกกลางฉาก
-  IN={t:0,A,D,done,shots:[],i:-1};stepIntro(0);frame(0);const vis=(a,v)=>a.forEach(x=>x.group.visible=v);vis(A,false);vis(D,false);
+  IN={t:0,A,D,done,shots:[],i:-1};snd.t0=performance.now();snd.mode='intro';stepIntro(0);frame(0);const vis=(a,v)=>a.forEach(x=>x.group.visible=v);vis(A,false);vis(D,false);
   window.INTRO=0;try{sessionStorage.setItem('plk_intro','1')}catch{}
   $('#title').classList.add('hide');e.className='';$('#inW').style.opacity=0;snd.init();const hint=()=>e.classList.toggle('mute',!!snd.ctx&&snd.ctx.state!=='running');setTimeout(hint,250);IN.hint=hint;
   const X=(t,f)=>at(t,()=>IN&&f()),cam1=(t,f)=>IN.shots.push([t,f]),es=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k;
@@ -1436,8 +1506,8 @@ function refreshHero(){if(hero){undress(hero);scene.remove(hero.group)}hero=make
 
 /* ---------- เมนู ---------- */
 function menu(){dayCheck();const q=QUESTS.filter(([k,,n])=>ME.day[k]>=n&&!ME.day.got[k]).length;
-  modal('เมนู',`<div class="grid">${[['shop','ร้านค้า','อาวุธ สัตว์เลี้ยง แสง',IX(1,0)],['book','สมุดข่อย','คลังเสียงสัมผัส',IX(3,2)],['skill','ทักษะ',ME.sp?`มีแต้มเหลือ ${ME.sp}`:'เพิ่มความสามารถ',IX(2,3)],['quest','ภารกิจวันนี้',q?'มีรางวัลให้รับ!':`XP วันนี้ ${ME.day.xp}/${XPCAP}`,IX(3,3)],['honor','เกียรติยศ',titleOf(ME.lv),IX(1,3)],...(net.user?[['rank','อันดับ',`เซิร์ฟเวอร์ ม.${net.gr}`,IX(3,2)]]:[]),['duel','ลานประลอง','ดวลคำคล้องจอง',IX(0,0)],['raid','บอสประจำเซิร์ฟเวอร์',net.gr?`ช่วยกันทั้ง ม.${net.gr}`:'ช่วยกันทั้งชั้น',IX(1,3)],['help','วิธีเล่น','ทบทวนกติกา',IX(2,1)],['set','ตั้งค่า','เสียง และออกเกม',IX(1,2)]].map(([k,t,d,i])=>`<button class="tile" data-k="${k}"><span class="ico" style="${i}"></span>${t}<small>${d}</small></button>`).join('')}</div>`);
-  on('.tile',k=>({shop:()=>shop(),book,skill:skillUI,quest,honor,rank,duel:duelUI,raid:raidUI,help,set:settings})[k]())}
+  modal('เมนู',`<div class="grid">${[['shop','ร้านค้า','อาวุธ สัตว์เลี้ยง แสง',IX(1,0)],['book','สมุดข่อย','คลังเสียงสัมผัส',IX(3,2)],['skill','ทักษะ',ME.sp?`มีแต้มเหลือ ${ME.sp}`:'เพิ่มความสามารถ',IX(2,3)],['quest','ภารกิจวันนี้',q?'มีรางวัลให้รับ!':`XP วันนี้ ${ME.day.xp}/${XPCAP}`,IX(3,3)],['honor','เกียรติยศ',titleOf(ME.lv),IX(1,3)],...(net.user?[['rank','อันดับ',`เซิร์ฟเวอร์ ม.${net.gr}`,IX(3,2)]]:[]),['duel','ลานประลอง','ดวลคำคล้องจอง',IX(0,0)],['raid','บอสประจำเซิร์ฟเวอร์',net.gr?`ช่วยกันทั้ง ม.${net.gr}`:'ช่วยกันทั้งชั้น',IX(1,3)],...(net.user?[['ev','กิจกรรมห้อง','ศึกชิงเมืองกวี',IX(0,0)]]:[]),['help','วิธีเล่น','ทบทวนกติกา',IX(2,1)],['set','ตั้งค่า','เสียง และออกเกม',IX(1,2)]].map(([k,t,d,i])=>`<button class="tile" data-k="${k}"><span class="ico" style="${i}"></span>${t}<small>${d}</small></button>`).join('')}</div>`);
+  on('.tile',k=>({shop:()=>shop(),book,skill:skillUI,quest,honor,rank,duel:duelUI,raid:raidUI,ev:evJoin,help,set:settings})[k]())}
 let shopTab='wp';
 const priced=(own,use,k,p,lock='',al='')=>use?`<span>${al||'ใช้อยู่'}</span>`:own?`<button class="btn alt" data-k="${k}">${al||'ใช้'}</button>`:`<button class="btn" data-k="${k}" ${lock||ME.gold<p?'disabled':''}>${p.toLocaleString()}</button>`;
 function shop(tab){if(typeof tab==='string')shopTab=tab;const c=ME.cls,t=shopTab,row=(ic,n,d,btn,cls='')=>`<div class="item ${cls}">${ic}<div><b>${n}</b>${d?`<small>${d}</small>`:''}</div>${btn}</div>`,wi=i=>`<span class="ico" style="${i}"></span>`;
@@ -1501,6 +1571,7 @@ function createUI(nm=''){$('#title').classList.add('hide');mode='create';let c='
     e.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{snd.sfx('tap');c=b.dataset.c;g={archer:1,healer:1}[c]||0;draw();prev()});e.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{snd.sfx('tap');g=+b.dataset.g;draw();prev()});e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{snd.sfx('tap');k=+b.dataset.s;draw();prev()});
     $('#cg').onclick=()=>{const n=$('#cn').value.trim();if(!n)return toast('ตั้งชื่อเล่นก่อนนะ');ME=fixSave(newSave(n,c,g,k));if(net.user){ME.txp=net.srv.txp;setLv();ME.sp=ME.lv-1}e.classList.add('hide');enter()}};draw();prev();stepCam(1,true)}
 function enter(){fixSave(ME);dayCheck();$('#title').classList.add('hide');$('#create').classList.add('hide');mode='world';refreshHero();$('#hud').classList.remove('hide');hud();setZone('hub',true);$('#hint').textContent=mobile?'ลากนิ้วด้านซ้ายเพื่อเดิน ด้านขวาหมุนกล้อง':'เดินด้วย W A S D ลากเมาส์ครึ่งขวาเพื่อหมุนกล้อง';setTimeout(()=>$('#hint').classList.add('hide'),7000);if(!mobile)stick.style.display='none';save();
+  if(net.user&&QS.has('ev')){QS.delete('ev');ME.tut=1;return evJoin()}
   if(!ME.tut){ME.tut=1;save();modal('ยินดีต้อนรับสู่เมืองกวี',`<p style="margin:0;font-weight:400">ปีศาจ “คำหลง” ขโมยเสียงสัมผัสของเมืองกวีไป ท่านคือพรานผู้ออกล่าคำกลับคืนมา</p><div class="item"><div><b>บ้าน – งาน – หวาน คล้องจองกัน</b><small>สระอาเสียงยาวเหมือนกัน ตัวสะกดแม่กนเหมือนกัน</small></div></div><div class="item"><div><b>บ้าน – วัน ไม่คล้องจองกัน</b><small>วัน เป็นสระอะเสียงสั้น</small></div></div><p style="margin:0;font-weight:400">เปิดแผนที่แล้วไปทุ่งนาข้าวขวัญ เดินชนปีศาจเพื่อเริ่มสู้</p><button class="btn" data-k="m">เปิดแผนที่</button>`);on('[data-k=m]',mapUI)}}
 addEventListener('visibilitychange',()=>{if(document.hidden){if(ME)save(true);snd.ctx?.suspend()}else snd.ctx?.resume()});addEventListener('pagehide',()=>ME&&save(true));
 /* ---------- เริ่ม ---------- */
@@ -1509,7 +1580,7 @@ resize();fxWarm();setZone('hub',true);requestAnimationFrame(loop);
 document.fonts?.load('600 44px "Noto Sans Thai Looped"','ก').catch(()=>{});
 {const nw=net.init(),hs=['warrior_m','archer_f','healer_f','poet_m'].map(loadHero),go=()=>{if(curZone==='hub')setZone('hub',true);if(net.user)cloudIn();else if(!gateUI())titleUI()};
 if(introWant())Promise.allSettled(hs).then(()=>introPlay(()=>Promise.allSettled([nw]).then(go)));else{$('#intro').classList.add('hide');Promise.allSettled([nw,...hs]).then(go)}}
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.T_={snd,introPlay,introEnd,get IN(){return IN},entrance,setLv,gain,titleOf,lvOf,xpSum,get B(){return B},scene,cam,hy:v=>heroYaw=v,refresh:refreshHero,warUse,warTake,Pet,AuraFx,PETS,AURAS,dress,COMP,emit,fxAttack,fxUlt,fxSkill,get cine(){return cine},get LV(){return LV},get SQ(){return SQ},get ME(){return ME},set ME(v){ME=v},get zone(){return zone},get mons(){return mons},get mode(){return mode},pos,frame,setZone,startBattle,startDuel,startRaid,enter,answer,ren,net,hud,get hero(){return hero},win:()=>{B.fhp=0;win()}};
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.T_={evJoin,evLeave,evTick,get EV(){return EV},snd,introPlay,introEnd,get IN(){return IN},entrance,setLv,gain,titleOf,lvOf,xpSum,get B(){return B},scene,cam,hy:v=>heroYaw=v,refresh:refreshHero,warUse,warTake,Pet,AuraFx,PETS,AURAS,dress,COMP,emit,fxAttack,fxUlt,fxSkill,get cine(){return cine},get LV(){return LV},get SQ(){return SQ},get ME(){return ME},set ME(v){ME=v},get zone(){return zone},get mons(){return mons},get mode(){return mode},pos,frame,setZone,startBattle,startDuel,startRaid,enter,answer,ren,net,hud,get hero(){return hero},win:()=>{B.fhp=0;win()}};
 </script>
 </body>
 </html>
