@@ -9,6 +9,23 @@
 <meta property="og:title" content="พรานล่าคำ"><meta property="og:description" content="ออกล่าคำคล้องจอง เก็บเลเวล ดวลกับเพื่อน"><meta property="og:image" content="https://nonthaphathr.github.io/phranlakham/img/share.jpg">
 <link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-192.png">
 <script>
+/* เครื่องรุ่นเก่า : iPhone ที่ใช้ iOS 15 ลงไป (เช่น iPhone 7) ลดภาพและข้ามฉากเปิด เติมคำสั่งที่ Safari รุ่นนั้นยังไม่มี เขียนแบบเก่าเพื่อให้ทำงานได้ทุกเครื่อง */
+(function(){var ua=navigator.userAgent,m=/(?:iPhone|iPad|iPod).*? OS (\d+)[_.](\d+)/.exec(ua),v=m?+m[1]+m[2]/100:0;window.OLD=!!(m&&+m[1]<=15)||/[?&]old\b/.test(location.search);
+if(!Array.prototype.at)[Array,String].forEach(function(C){Object.defineProperty(C.prototype,'at',{configurable:true,writable:true,value:function(i){i=Math.trunc(i)||0;return this[i<0?this.length+i:i]}})});
+var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P&&!P.roundRect)P.roundRect=function(x,y,w,h,r){r=Math.min(+(r&&r.length?r[0]:r)||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+/* หน้าโหลดต้องบอกสาเหตุ ห้ามค้างเงียบ : เกมเรียก bootOk เมื่อขึ้นหน้าแรกแล้ว */
+var done=0,box=null,hard=0;
+function say(msg,det,h){if(done||hard)return;hard=h;var go=function(){if(done||!document.body)return;if(box)box.remove();box=document.createElement('div');box.id='bootErr';box.setAttribute('role','alert');
+box.style.cssText='position:fixed;left:14px;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);max-width:420px;margin:auto;z-index:99;padding:18px;border-radius:14px;background:#fff4da;color:#3a1c14;border:3px solid #e8b64c;text-align:center;font-size:17px;line-height:1.55';
+var b=document.createElement('b'),p=document.createElement('p'),s=document.createElement('small'),k=document.createElement('button');b.style.fontSize='20px';b.textContent=h?'เปิดเกมไม่สำเร็จ':'โหลดนานกว่าปกติ';p.style.margin='6px 0 12px';p.textContent=msg;k.className='btn';k.textContent='ลองใหม่';k.onclick=function(){location.reload()};
+s.style.cssText='display:block;margin-top:12px;font-weight:400;font-size:13px;color:#7a5030;word-break:break-word';s.textContent='ถ้ายังเข้าไม่ได้ ให้ถ่ายภาพหน้านี้ส่งครู · '+(m?'iOS '+m[1]+'.'+m[2]:(/Android [\d.]+/.exec(ua)||[''])[0])+(det?' · '+String(det).slice(0,160):'');
+b.style.display='block';box.appendChild(b);box.appendChild(p);box.appendChild(k);box.appendChild(s);document.body.appendChild(box)};if(document.body)go();else addEventListener('DOMContentLoaded',go)}
+function fail(d){d=String(d||'');if(/ResizeObserver|^Script error/.test(d))return;
+say(m&&v<15?'เครื่องนี้ใช้ iOS รุ่นเก่าเกินไป เข้าการตั้งค่า > ทั่วไป > รายการอัปเดตซอฟต์แวร์ แล้วอัปเดตเป็น iOS 15 ขึ้นไป':/webgl|context/i.test(d)?'เครื่องนี้เปิดภาพ 3 มิติไม่ได้ ปิดแอปอื่นและแท็บอื่นก่อน แล้วลองใหม่':/import|fetch|load|network/i.test(d)?'โหลดไฟล์เกมไม่ครบ ตรวจอินเทอร์เน็ตแล้วลองใหม่':'เบราว์เซอร์นี้เปิดเกมไม่ได้ ลองอัปเดตเครื่อง หรือเปิดด้วย Safari หรือ Chrome',d,1)}
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName){if(t.tagName==='SCRIPT')fail('load '+(t.src||'game').split('/').pop())}else fail(e.message)},true);
+addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/NotAllowed|Abort/.test(r.name))return;setTimeout(function(){fail(r&&r.message||r)},8000)});
+setTimeout(function(){say('อินเทอร์เน็ตอาจช้า รออีกสักครู่ หรือกดลองใหม่','',0)},25000);
+window.bootOk=function(){done=1;if(box)box.remove()}})();
 /* iPhone ไม่ใช้ manifest เพื่อให้ไอคอนบนหน้าจอโฮมจำ ID ในลิงก์ไว้ */
 window.__bip=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e});
 if(location.protocol==='https:'){if(!/iphone|ipad|ipod/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}
@@ -119,7 +136,7 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
 #body{padding:14px;overflow:auto;touch-action:pan-y;display:grid;gap:10px;-webkit-overflow-scrolling:touch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.tile{min-height:92px;border-radius:14px;background:#fff;border:2px solid var(--ivory2);display:grid;place-items:center;align-content:center;padding:8px;font-weight:700;text-align:center;line-height:1.35}.tile small{font-weight:400;font-size:14px;color:#7a5030}
 .item{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ivory2);border-radius:14px;padding:9px 12px;line-height:1.4}.item>div{flex:1}.item small{display:block;font-weight:400;font-size:14px;color:#7a5030}.item .btn{min-width:88px;padding:6px 10px;min-height:46px}
-#map{position:relative;aspect-ratio:2/3;background:#e8c88a url(img/map.webp) center/cover;border-radius:12px;width:min(100%,calc((100dvh - 150px)*.667));margin:auto}
+#map{position:relative;aspect-ratio:2/3;background:#e8c88a url(img/map.webp) center/cover;border-radius:12px;width:min(100%,calc((100vh - 190px)*.667));width:min(100%,calc((100dvh - 150px)*.667));margin:auto}
 .pin{position:absolute;transform:translate(-50%,-50%);padding:5px 12px;border-radius:14px;background:rgba(91,18,24,.92);color:#fff3d2;border:2px solid var(--gold);font-weight:700;font-size:15px;line-height:1.3;min-height:48px;white-space:nowrap}.pin small{display:block;font-weight:400;font-size:13px}.pin.here{background:#1f7a4a}.pin.lock{filter:grayscale(1);opacity:.9}
 .words{display:flex;flex-wrap:wrap;gap:6px}.words span{background:#fff;border-radius:8px;padding:2px 10px;border:1px solid var(--ivory2)}
 .star{color:#d8a040;letter-spacing:1px}.pips{color:var(--gold2);letter-spacing:2px}
@@ -155,19 +172,17 @@ input{font:inherit;-webkit-user-select:text;user-select:text}
 <div id="create" class="leaf hide"></div>
 <div id="title"><div class="bg"></div><div class="art"></div><div class="panel leaf" id="tp"><h2>กำลังเตรียมเมืองกวี…</h2></div></div>
 <div id="intro" class="load"><div id="inT"></div><div id="inW"></div><div id="inL"><img src="img/logo.webp" alt="พรานล่าคำ" width="740" height="237"></div><p id="inR">กำลังเตรียมเมืองกวี…</p><p id="inM">แตะจอเพื่อเปิดเสียง</p><button id="inS">ข้าม ›</button></div>
-<script>try{window.INTRO=!sessionStorage.getItem('plk_intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){window.INTRO=false}if(!window.INTRO)document.getElementById('intro').className='hide'</script>
+<script>try{window.INTRO=!window.OLD&&!sessionStorage.getItem('plk_intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){window.INTRO=false}if(!window.INTRO)document.getElementById('intro').className='hide'</script>
 <div id="modal" class="hide"><div id="box" class="leaf"><header><h2></h2><button aria-label="ปิด">✕</button></header><div id="body"></div></div></div>
 <div id="fl"></div><div id="toast" style="opacity:0"></div><div id="fade" style="opacity:0"></div>
 <script src="words.js"></script><script src="firebase-config.js"></script><script src="rig-data.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
-import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import * as THREE from './three-170.js'; // รวมไว้ไฟล์เดียวจาก src/three-entry.js ห้ามกลับไปใช้ importmap เพราะ iOS ต่ำกว่า 16.4 ไม่รู้จัก
+const {mergeGeometries,mergeVertices,RoomEnvironment}=THREE;
 /* พรานล่าคำ — พัฒนาโดย ครูนนทพัทธ์ หิรัญเรือง
    โครงโค้ด: 1) ตัวละคร  2) ฉาก  3) ระบบคำ  4) เสียง  5) ข้อมูลผู้เล่นและออนไลน์  6) เครื่องยนต์เกม  7) ต่อสู้  8) หน้าต่างต่าง ๆ */
 const mobile=matchMedia('(pointer:coarse)').matches;
-const Q={grass:mobile?2600:4600,dust:mobile?50:100,pr:Math.min(devicePixelRatio||1,mobile?1.6:2),shadow:true};
+const Q=window.OLD?{grass:1100,dust:24,pr:Math.min(devicePixelRatio||1,1.25),shadow:true}:{grass:mobile?2600:4600,dust:mobile?50:100,pr:Math.min(devicePixelRatio||1,mobile?1.6:2),shadow:true};
 /* ============================================================
    1) ตัวละคร : ปั้นด้วยโค้ดแล้วผูกกับโครงกระดูกใน rig-data.js
    ============================================================ */
@@ -955,7 +970,7 @@ function loop(n){requestAnimationFrame(loop);const dt=Math.min(mode==='intro'?.1
    6.5) เอฟเฟกต์ต่อสู้ : อนุภาค วงเวท คลื่นดาบ ดอกบัว ศรแสง และคัตซีนท่าไม้ตาย
    ============================================================ */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const FXQ={lite:store.get('plk_lite',false)};
+const FXQ={lite:store.get('plk_lite',!!window.OLD)};
 const PREM={transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,side:THREE.DoubleSide,fog:false};
 const C3=c=>c instanceof THREE.Color?c:new THREE.Color(c);
 /* ---------- แผ่นภาพอนุภาค : แถวแรกรูปทรง แถวที่เหลืออักษรไทย ---------- */
@@ -1469,7 +1484,7 @@ async function introPlay(done){
   const A=INH.map(([c,g],i)=>add(makeHero(c,g,{skin:0,tier:1,weapon:2}),(P?[-1.5,-.62,.62,1.5]:[-3,-1.05,1.05,3])[i],(P?[-14.5,-13.4,-13.4,-14.5]:[-13.4,-14.2,-14.2,-13.4])[i],Math.PI));
   // วาดทุกตัวหนึ่งครั้งหลังม่าน ให้การ์ดจอเตรียมภาพเสร็จก่อนเริ่ม กันกระตุกกลางฉาก
   IN={t:0,A,D,done,shots:[],i:-1};snd.t0=performance.now();snd.mode='intro';stepIntro(0);frame(0);const vis=(a,v)=>a.forEach(x=>x.group.visible=v);vis(A,false);vis(D,false);
-  window.INTRO=0;try{sessionStorage.setItem('plk_intro','1')}catch{}
+  window.bootOk?.();window.INTRO=0;try{sessionStorage.setItem('plk_intro','1')}catch{}
   $('#title').classList.add('hide');e.className='';$('#inW').style.opacity=0;snd.init();const hint=()=>e.classList.toggle('mute',!!snd.ctx&&snd.ctx.state!=='running');setTimeout(hint,250);IN.hint=hint;
   const X=(t,f)=>at(t,()=>IN&&f()),cam1=(t,f)=>IN.shots.push([t,f]),es=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k;
   // 1) เสียงสัมผัสถูกขโมย
@@ -1601,7 +1616,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden){if(ME)save(true);sn
 {const s=store.get('plk_snd',null);if(s){snd.mus=s.mus;snd.on=s.on}}
 resize();fxWarm();setZone('hub',true);requestAnimationFrame(loop);
 document.fonts?.load('600 44px "Noto Sans Thai Looped"','ก').catch(()=>{});
-{const nw=net.init(),hs=['warrior_m','archer_f','healer_f','poet_m'].map(loadHero),go=()=>{if(curZone==='hub')setZone('hub',true);if(net.user)cloudIn();else if(!gateUI())titleUI()};
+{const nw=net.init(),hs=['warrior_m','archer_f','healer_f','poet_m'].map(loadHero),go=()=>{window.bootOk?.();if(curZone==='hub')setZone('hub',true);if(net.user)cloudIn();else if(!gateUI())titleUI()};
 if(introWant())Promise.allSettled(hs).then(()=>introPlay(()=>Promise.allSettled([nw]).then(go)));else{$('#intro').classList.add('hide');Promise.allSettled([nw,...hs]).then(go)}}
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.T_={evJoin,evLeave,evTick,get EV(){return EV},snd,introPlay,introEnd,get IN(){return IN},entrance,setLv,gain,titleOf,lvOf,xpSum,get B(){return B},scene,cam,hy:v=>heroYaw=v,refresh:refreshHero,warUse,warTake,Pet,AuraFx,PETS,AURAS,dress,COMP,emit,fxAttack,fxUlt,fxSkill,get cine(){return cine},get LV(){return LV},get SQ(){return SQ},get ME(){return ME},set ME(v){ME=v},get zone(){return zone},get mons(){return mons},get mode(){return mode},pos,frame,setZone,startBattle,startDuel,startRaid,enter,answer,ren,net,hud,get hero(){return hero},win:()=>{B.fhp=0;win()}};
 </script>
